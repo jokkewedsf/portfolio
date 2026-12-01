@@ -219,6 +219,52 @@
       demoKuori() + "</section>";
   }
 
+  function sertifikaattiKortti(kohta, osio) {
+    const tila = kohta.tila === "kesken" ? "kesken" : "valmis";
+    const tilaTeksti = tila === "kesken" ? osio.tilaKesken : osio.tilaValmis;
+    const kuva = kohta.kuva;
+    let merkki = "";
+    if (kuva && (kuva.src || kuva.png)) {
+      merkki =
+        '<picture class="sertifikaatti-kuva">' +
+        (kuva.src ? '<source type="image/webp" srcset="' + esc(kuva.src) + " 1x, " + esc(kuva.src2x || kuva.src) + ' 2x">' : "") +
+        '<img src="' + esc(kuva.png || kuva.src) + '" alt="' + esc(kuva.alt || kohta.nimi) + '" width="280" height="280">' +
+        "</picture>";
+    }
+    const taidot = (kohta.taidot || []).map(function (taito) {
+      return "<li>" + esc(taito) + "</li>";
+    }).join("");
+    let linkit = "";
+    if (kohta.tarkistus && kohta.tarkistus.osoite) linkit += ulkoinen(kohta.tarkistus.osoite, kohta.tarkistus.teksti, "tekstilinkki aksentti");
+    if (kohta.kurssi && kohta.kurssi.osoite) linkit += ulkoinen(kohta.kurssi.osoite, kohta.kurssi.teksti, "tekstilinkki");
+    if (kohta.todistus && kohta.todistus.osoite) linkit += ulkoinen(kohta.todistus.osoite, kohta.todistus.teksti, "tekstilinkki");
+    return (
+      '<article class="sertifikaatti liike" data-tila="' + esc(tila) + '">' +
+      '<div class="sertifikaatti-merkki">' + merkki + "</div>" +
+      "<div><p class=\"sertifikaatti-tila\" data-tila=\"" + esc(tila) + "\">" + esc(tilaTeksti) + "</p>" +
+      "<h3>" + esc(kohta.nimi) + "</h3>" +
+      '<p class="sertifikaatti-meta">' + esc(kohta.myontaja) + " · " + esc(kohta.paivamaara) + "</p>" +
+      '<p class="sertifikaatti-taso">' + esc(kohta.taso) + "</p>" +
+      '<p class="sertifikaatti-kuvaus">' + esc(kohta.kuvaus) + "</p>" +
+      (taidot ? '<p class="silma sertifikaatti-taidot">' + esc(osio.taidotOtsikko) + '</p><ul class="tagit">' + taidot + "</ul>" : "") +
+      (kohta.huom ? '<p class="tyo-tarkenne">' + esc(kohta.huom) + "</p>" : "") +
+      '<p class="tyo-linkit">' + linkit + "</p></div></article>"
+    );
+  }
+
+  function sertifikaatit() {
+    const osio = data.sertifikaatit;
+    if (!osio) return "";
+    const kortit = (osio.kohdat || []).map(function (kohta) {
+      return sertifikaattiKortti(kohta, osio);
+    }).join("");
+    return osioAlku("sertifikaatit", osio.silma, osio.otsikko) +
+      (osio.johdanto ? '<p class="proosa-johdanto">' + esc(osio.johdanto) + "</p>" : "") +
+      '<div class="sertifikaatti-lista">' + kortit + "</div>" +
+      (osio.kesken ? '<p class="huom sertifikaatti-kesken">' + esc(osio.kesken) + "</p>" : "") +
+      "</section>";
+  }
+
   function paivitaDemo(ilmoitus) {
     const d = data.demo;
     const juuriDemo = document.getElementById("demo");
@@ -668,7 +714,7 @@
     suljeDialogi(false);
     data = juuri.kielet[kieli];
     paivitaKieli();
-    main.innerHTML = hero() + johtaminen() + myynti() + teknologia() + kokemus() + tausta() + yhteys();
+    main.innerHTML = hero() + johtaminen() + myynti() + teknologia() + sertifikaatit() + kokemus() + tausta() + yhteys();
     rakennaNav();
     rakennaFooter();
     sidoAvaukset();

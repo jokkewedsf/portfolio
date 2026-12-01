@@ -64,7 +64,7 @@ if (!data) {
       if (!projekti.nimi || !projekti.organisaatio || !projekti.rooli) fail(koodi + " työkortilta puuttuu nimi");
       if (projekti.linkki) fail(koodi + " työkortissa on vahvistamaton linkki");
     });
-    const osiot = ["johtaminen", "myynti", "teknologia", "kokemus", "yhteys"];
+    const osiot = ["johtaminen", "myynti", "teknologia", "sertifikaatit", "kokemus", "yhteys"];
     if (!sivu.valitut || !Array.isArray(sivu.valitut.kohdat) || sivu.valitut.kohdat.length !== 3) {
       fail(koodi + ": valittuja töitä pitää olla kolme");
     }
@@ -96,6 +96,18 @@ if (!data) {
     fail("Demon huomautus puuttuu");
   }
   if (kielet.fi.hero.otsikko !== "Vedän myyntitiimiä, en pelkästään omaa myyntiä.") fail("Avauksen otsikko puuttuu");
+  ["fi", "en"].forEach(function (koodi) {
+    const lista = kielet[koodi] && kielet[koodi].sertifikaatit && kielet[koodi].sertifikaatit.kohdat;
+    if (!lista || lista.length !== 1 || lista[0].tila !== "valmis") fail(koodi + ": SAP-listassa saa olla vain vahvistettu suoritus");
+    if (!lista || lista[0].nimi !== "Exploring End-to-End Business Processes in SAP") fail(koodi + ": SAP-kurssin nimi puuttuu");
+    const tarkistus = lista && lista[0].tarkistus && lista[0].tarkistus.osoite;
+    if (tarkistus !== "https://badger.learning.sap.com/verify/xusik-nakek-cygup-fupep-futem") fail(koodi + ": SAP-tarkistusosoite puuttuu");
+    const kesken = (lista || []).filter(function (kohta) { return kohta.tila === "kesken"; });
+    if (kesken.length) fail(koodi + ": kesken olevaa kurssia ei ole vahvistettu nimellä");
+  });
+  if (!kielet.fi.sertifikaatit || !/käynnissä/.test(kielet.fi.sertifikaatit.kesken || "")) {
+    fail("SAP-opintojen kesken-rivi puuttuu");
+  }
   if (kielet.fi.contact.kopioitu !== "Kopioitu") fail("Kopioinnin palaute puuttuu");
   if (!Array.isArray(data.katalogi) || data.katalogi.length !== 1 || data.katalogi[0].id !== "chatbot") {
     fail("Katalogissa saa toistaiseksi olla vain chatbot");
