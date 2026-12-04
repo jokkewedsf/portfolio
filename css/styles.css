@@ -67,9 +67,24 @@ a { color: inherit; }
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: 26px var(--sivu);
-  background: rgba(25, 27, 24, 0.94);
+  padding: 22px var(--sivu);
+  background: rgba(25, 27, 24, 0.78);
   border-bottom: 1px solid var(--viiva);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+#eteneminen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 100%;
+  height: 2px;
+  background: var(--aksentti);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
 }
 
 .ylapalkki-sisus {
@@ -97,6 +112,7 @@ a { color: inherit; }
   color: var(--himmea);
   text-decoration: none;
   font-size: 15px;
+  transition: color 180ms ease;
 }
 
 .navigaatio a:hover,
@@ -142,15 +158,35 @@ a { color: inherit; }
   padding-inline: var(--sivu);
 }
 
-.hero { padding: 0; border-bottom: 1px solid var(--viiva); overflow-x: clip; }
+.hero {
+  position: relative;
+  padding: 0;
+  overflow-x: clip;
+  border-bottom: 1px solid var(--viiva);
+  background:
+    radial-gradient(ellipse 58% 72% at 86% 12%, rgba(217, 155, 122, 0.16), transparent 62%),
+    radial-gradient(ellipse 42% 55% at 0% 100%, rgba(62, 66, 57, 0.7), transparent 58%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
 
 .hero-sisus {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.9fr);
   gap: 72px;
+  position: relative;
+  z-index: 1;
   align-items: center;
-  padding-top: 72px;
-  padding-bottom: 72px;
+  padding-top: 88px;
+  padding-bottom: 96px;
 }
 
 .silma {
@@ -186,11 +222,11 @@ h1 {
 }
 
 .lead {
-  max-width: 545px;
-  margin: 0;
+  max-width: 38rem;
+  margin: 22px 0 0;
   color: var(--himmea);
   font-size: 18px;
-  line-height: 1.5;
+  line-height: 1.65;
 }
 
 .hero-napit {
@@ -215,9 +251,10 @@ h1 {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 
-.nappi:hover { background: #f4f0e6; }
+.nappi:hover { background: #f4f0e6; transform: translateY(-2px); }
 .nappi:active { background: #d9d4c8; }
 .nappi[hidden] { display: none; }
 .nappi:disabled {
@@ -339,13 +376,25 @@ h1 {
   line-height: 1.6;
 }
 .luku-huom {
+  display: grid;
+  gap: 6px;
   max-width: 40rem;
-  margin: 8px 0 0;
-  padding-top: 14px;
+  margin: 28px 0 0;
+  padding-top: 22px;
   border-top: 1px solid var(--viiva);
   color: var(--teksti);
+}
+.luku-iso {
+  font-family: var(--serif);
+  font-size: clamp(40px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.luku-selite {
+  color: var(--himmea);
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 .demo-otsikko { margin: 56px 0 20px; }
 .demo-otsikko h3, .esimerkit h3 {
@@ -411,7 +460,8 @@ h1 {
 }
 .sertifikaatti-meta, .sertifikaatti-taso, .sertifikaatti-kuvaus { margin: 0; }
 .sertifikaatti-meta { color: var(--teksti); font-size: 15px; }
-.sertifikaatti-taso, .sertifikaatti-kuvaus { color: var(--himmea); }
+.sertifikaatti-taso { color: var(--himmea); }
+.sertifikaatti-kuvaus { color: var(--teksti); }
 .sertifikaatti-taso { margin-top: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
 .sertifikaatti-kuvaus { margin-top: 14px; font-size: 16px; line-height: 1.55; }
 .sertifikaatti-taidot { margin-top: 18px; }
@@ -431,7 +481,14 @@ h1 {
   .sertifikaatti:hover .sertifikaatti-kuva,
   .sertifikaatti:focus-within .sertifikaatti-kuva { transform: none; }
 }
-.osio { padding-top: 96px; padding-bottom: 32px; }
+.osio {
+  padding-top: 112px;
+  padding-bottom: 48px;
+  background-image: linear-gradient(90deg, transparent, var(--viiva), transparent);
+  background-size: min(880px, calc(100% - 2 * var(--sivu))) 1px;
+  background-repeat: no-repeat;
+  background-position: top center;
+}
 
 .osio-paa {
   display: grid;
@@ -662,7 +719,7 @@ h1 {
 
 @media (max-width: 980px) {
   :root { --sivu: 24px; }
-  h1 { font-size: clamp(52px, 12vw, 80px); }
+  h1 { font-size: clamp(36px, 9vw, 64px); }
   .hero-sisus, .osio-paa, .nelikko, .tyo, .vaiheet, .yhteys, .todisteet, .kokemus li {
     grid-template-columns: 1fr;
   }
@@ -939,6 +996,7 @@ body.dialogi-auki { overflow: hidden; }
   }
   .jarjestelma-viivat line { stroke-dashoffset: 0; transition: none; }
   .tyo, .nuoli, .nappi, .dialogi-paneeli { transition: none; }
+  .nappi:hover { transform: none; }
   .tyo:hover, .tyo:focus-within { transform: none; }
 }
 

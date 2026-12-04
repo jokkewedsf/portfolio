@@ -126,7 +126,7 @@
   function myynti() {
     const osio = data.myynti;
     return osioAlku("myynti", osio.silma, osio.otsikko) + proosa(osio.kappaleet) +
-      '<p class="luku-huom">' + esc(data.hero.luku) + " " + esc(data.hero.lukuSelite) + ".</p></section>";
+      '<p class="luku-huom"><span class="luku-iso">' + esc(data.hero.luku) + '</span> <span class="luku-selite">' + esc(data.hero.lukuSelite) + ".</span></p></section>";
   }
 
   function tyolinkki(href, teksti, ulko) {
@@ -239,7 +239,7 @@
     if (kohta.kurssi && kohta.kurssi.osoite) linkit += ulkoinen(kohta.kurssi.osoite, kohta.kurssi.teksti, "tekstilinkki");
     if (kohta.todistus && kohta.todistus.osoite) linkit += ulkoinen(kohta.todistus.osoite, kohta.todistus.teksti, "tekstilinkki");
     return (
-      '<article class="sertifikaatti liike" data-tila="' + esc(tila) + '">' +
+      '<article class="sertifikaatti" data-tila="' + esc(tila) + '">' +
       '<div class="sertifikaatti-merkki">' + merkki + "</div>" +
       "<div><p class=\"sertifikaatti-tila\" data-tila=\"" + esc(tila) + "\">" + esc(tilaTeksti) + "</p>" +
       "<h3>" + esc(kohta.nimi) + "</h3>" +
@@ -618,7 +618,7 @@
         merkinta.target.classList.add("on-nakyvissa");
         liikeTarkkailija.unobserve(merkinta.target);
       });
-    }, { threshold: 0.18, rootMargin: "0px 0px -5% 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px 12% 0px" });
     kohteet.forEach(function (el) { liikeTarkkailija.observe(el); });
   }
 
@@ -710,6 +710,28 @@
     });
   }
 
+  let eteneminenSidottu = false;
+
+  function alustaEteneminen() {
+    let palkki = document.getElementById("eteneminen");
+    if (!palkki) {
+      palkki = document.createElement("div");
+      palkki.id = "eteneminen";
+      palkki.setAttribute("aria-hidden", "true");
+      document.body.appendChild(palkki);
+    }
+    if (eteneminenSidottu) return;
+    eteneminenSidottu = true;
+    function paivita() {
+      const korkeus = document.documentElement.scrollHeight - window.innerHeight;
+      const osa = korkeus > 0 ? window.scrollY / korkeus : 0;
+      palkki.style.transform = "scaleX(" + Math.min(1, Math.max(0, osa)) + ")";
+    }
+    window.addEventListener("scroll", paivita, { passive: true });
+    window.addEventListener("resize", paivita);
+    paivita();
+  }
+
   function rakennaSivu() {
     suljeDialogi(false);
     data = juuri.kielet[kieli];
@@ -721,6 +743,7 @@
     alustaDemo();
     alustaJarjestelma();
     alustaPaljastukset();
+    alustaEteneminen();
     alustaNavigointi();
     alustaKopiointi();
     if (window.alustaKeskustelu) window.alustaKeskustelu(data.keskustelu || {});
