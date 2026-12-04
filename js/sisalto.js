@@ -29,24 +29,24 @@ window.SIVUN_SISALTO = {
       },
       hero: {
         ylateksti: "Myyntitiimin vetäjä · Webman Oy",
-        otsikko: "Vedän myyntitiimiä, en pelkästään omaa myyntiä.",
+        otsikko: "Vedän Webman Oy:n myyntitiimiä, en pelkästään omaa myyntiä.",
         ingressi: "Työskentelen Webman Oy:llä myyntitiimin vetäjänä. Työhöni kuuluu toimipisteen käynnistys, rekrytointi ja myynnin arki. Haluan, että tiimillä on yhteinen tapa tehdä työtä ja että asiakkaan tarve pysyy näkyvissä myös kaupan jälkeen.",
         linkedinNappi: "Ota yhteyttä",
         yhteysKohde: "#yhteys",
         selaaNappi: "Katso kokemus",
         selaaKohde: "#kokemus",
         allekirjoitus: "Joakim Rydenfelt",
-        luku: "Yli 300\u00A0000\u00A0€",
+        luku: "Yli 350\u00A0000\u00A0€",
         lukuSelite: "SaaS-myyntiä vuonna 2026 (tilanne 11/2026)",
-        summa: 300000,
+        summa: 350000,
         jarjestelma: {
-          kuvaus: "Asiakkaat, myynti, työtehtävät ja tieto samassa kuvassa.",
+          kuvaus: "Asiakkaat, myynti, työtehtävät ja tieto samassa ketjussa.",
           ruudunlukija: "Neljä korttia, asiakkaat, myynti, työtehtävät ja tieto, asettuvat yhdeksi näkymäksi. Tekstit ovat luettavissa ilman animaatiota.",
           kortit: [
-            { id: "asiakkaat", nro: "01", nimi: "Asiakkaat", ala: "Kenen tarpeesta on kyse" },
-            { id: "myynti", nro: "02", nimi: "Myynti", ala: "Mistä sovitaan" },
-            { id: "tyotehtavat", nro: "03", nimi: "Työtehtävät", ala: "Mitä tehdään" },
-            { id: "tieto", nro: "04", nimi: "Tieto", ala: "Mikä kulkee mukana" },
+            { id: "asiakkaat", nro: "01", nimi: "Asiakkaat", ala: "Asiakkaan tarve" },
+            { id: "myynti", nro: "02", nimi: "Myynti", ala: "Sovittu kauppa" },
+            { id: "tyotehtavat", nro: "03", nimi: "Työtehtävät", ala: "Tehtävä työ" },
+            { id: "tieto", nro: "04", nimi: "Tieto", ala: "Tieto joka säilyy" },
           ],
         },
       },
@@ -61,7 +61,7 @@ window.SIVUN_SISALTO = {
       puhutaan: "Ota yhteyttä",
       johtaminen: {
         silma: "Johtaminen",
-        otsikko: "Yhteinen suunta näkyy arjen työssä.",
+        otsikko: "Toimipisteen käynnistys, rekrytointi ja myynnin arki.",
         kappaleet: [
           "Johtaminen on minulle tiimin työn järjestämistä. Se näkyy rekrytoinnissa, arjen rutiineissa ja siinä, että kaikki tietävät, mikä on seuraava askel.",
           "Webmanilla työhöni kuuluu toimipisteen käynnistys, rekrytointi ja myynnin arki. En johda erillisellä puheella, vaan sillä, miten työtä tehdään yhdessä: mikä on sovittu, kuka tekee ja miten asiakkaan asia etenee.",
@@ -70,7 +70,7 @@ window.SIVUN_SISALTO = {
       },
       myynti: {
         silma: "Myynti",
-        otsikko: "Ensin selvitän, mitä asiakas yrittää saada kuntoon.",
+        otsikko: "Asiakkaan tarve ennen ominaisuuslistaa.",
         kappaleet: [
           "B2B-ohjelmistomyynnissä kysyn, mitä työssä pitäisi saada kuntoon. Esittelyssä kerron, mitä ohjelmisto muuttaa arjessa, en käy läpi ominaisuuksia irrallaan.",
           "Sama ote on ollut käytössä Jobi-asiakkaiden käyttöönotoissa: seuraava askel pidetään selvänä, jotta kauppa ei jää irralliseksi lupaukseksi. Aiemmin tein asiakasmenestystä ja kampanjoita JCAD:n estimointi-SaaSissa Suomessa ja Ruotsissa sekä ratkaisumyyntiä Moontalkin B2B-viestintäpalveluissa.",
@@ -78,7 +78,7 @@ window.SIVUN_SISALTO = {
       },
       teknologia: {
         silma: "Teknologia",
-        otsikko: "Tieto kannattaa kirjoittaa kerran.",
+        otsikko: "Tarjous, työmääräys, toteutus ja lasku.",
         kappaleet: [
           "Kenttätyössä asiakas, työmääräys, toteutus ja laskutus ovat samaa työtä. CRM ja ERP auttavat vain, jos tieto ei katkea vaiheiden välissä. Siksi minua kiinnostaa järjestelmä käytännön työn kannalta, ei termilistana.",
           "Tätä ajatusta voi kokeilla alla olevassa esimerkissä. Sama asiakas, työ ja summa kulkevat tarjouksesta laskutusyhteenvetoon. Se on keksitty esimerkki, ei käytössä oleva ERP eikä asiakkaalle toimitettu järjestelmä.",
@@ -87,7 +87,7 @@ window.SIVUN_SISALTO = {
       },
       sertifikaatit: {
         silma: "Sertifikaatit",
-        otsikko: "Päästä päähän, myös opinnoissa.",
+        otsikko: "SAP Learning, intermediate: päästä päähän -prosessit.",
         johdanto: "SAP-kurssi käy läpi samat liiketoimintaprosessit, joista puhun työn kulussa. Suoritus on tarkistettavissa.",
         kesken: "SAP-opintoja on lisää käynnissä. Lisään suoritukset tähän, kun ne valmistuvat.",
         tilaValmis: "Suoritettu",
@@ -131,8 +131,8 @@ window.SIVUN_SISALTO = {
       },
       work: {
         numero: "02",
-        silma: "Omat esimerkit",
-        otsikko: "Omat esimerkit",
+        silma: "Omat työt",
+        otsikko: "Chat, tämä sivu ja prosessin esimerkki.",
         johdanto: "Nämä eivät ole asiakastoimeksiantoja. Ne näyttävät, miten hahmotan työn kulkua ja miten kokoan pienen, toimivan kokonaisuuden.",
         tila: "Tilanne",
         rooliOtsikko: "Rooli",
@@ -185,7 +185,7 @@ window.SIVUN_SISALTO = {
             esikatselu: "Havainnollistava demo",
             polku: "Tarjous → Työmääräys",
             polkuAla: "Toteutus → Laskutus",
-            nimi: "Työn ketju",
+            nimi: "Tarjous, työmääräys ja lasku",
             ongelma: "ERP:stä puhutaan helposti termien listana. Siitä ei näe, mitä tieto tekee työssä.",
             rooli: "Oma hahmotelma. Ei asiakasprojekti eikä käyttöön otettu järjestelmä.",
             teko: "Tein selaimeen esimerkin, jossa tarjous, työmääräys, valmis työ ja laskutusyhteenveto käyttävät samoja tietoja.",
@@ -210,17 +210,17 @@ window.SIVUN_SISALTO = {
         kohdat: [
           { nimi: "Tekoäly-Joakim" },
           { nimi: "Tämä portfolio" },
-          { nimi: "Työn ketju" },
+          { nimi: "Tarjous, työmääräys ja lasku" },
         ],
       },
       business: {
         numero: "03",
         silma: "Teknologia",
-        otsikko: "Näin tieto kulkee mukana",
+        otsikko: "Sama tieto tarjouksesta laskuun.",
         johdanto: "Samaa tietoa ei tarvitse kirjoittaa joka vaiheessa uudelleen.",
       },
       demo: {
-        otsikko: "Näin tieto kulkee mukana",
+        otsikko: "Sama tieto tarjouksesta laskuun.",
         johdanto: "Samaa tietoa ei tarvitse kirjoittaa joka vaiheessa uudelleen.",
         alue: "Työn vaiheet",
         huom: "Keksitty esimerkki. Tämä ei ole käytössä oleva ERP eikä asiakkaalle toimitettu projekti.",
@@ -260,8 +260,8 @@ window.SIVUN_SISALTO = {
       },
       kokemus: {
         silma: "Kokemus",
-        otsikko: "Missä tätä työtä on tehty.",
-        esimerkit: "Omat esimerkit",
+        otsikko: "Webman Oy, JCAD, Fission ja Moontalk.",
+        esimerkit: "Chat, tämä sivu ja prosessin esimerkki.",
         rivit: [
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Myyntitiimin vetäjä (Sales Team Lead)", teksti: "Toimipisteen käynnistys, rekrytointi ja B2B-myynti." },
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Asiakasratkaisujen asiantuntija (Client Solutions Specialist)", teksti: "Konsultoiva myynti ja Jobi-asiakkaiden käyttöönotto." },
@@ -273,7 +273,7 @@ window.SIVUN_SISALTO = {
       experience: {
         numero: "04",
         silma: "Kokemus",
-        otsikko: "Missä tätä työtä on tehty.",
+        otsikko: "Webman Oy, JCAD, Fission ja Moontalk.",
         rivit: [
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Myyntitiimin vetäjä (Sales Team Lead)", teksti: "Toimipisteen käynnistys, rekrytointi ja B2B-myynti." },
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Asiakasratkaisujen asiantuntija (Client Solutions Specialist)", teksti: "Konsultoiva myynti ja Jobi-asiakkaiden käyttöönotto." },
@@ -293,27 +293,27 @@ window.SIVUN_SISALTO = {
       },
       tausta: {
         silma: "Tausta",
-        otsikko: "Lyhyesti roolin ulkopuolelta.",
+        otsikko: "NATO, UNIFIL ja Centrian opinnot.",
         johdanto: "Nämä eivät ole työreferenssejä. Ne kertovat, missä olen tottunut vastuuseen ja pitkäjänteiseen harjoitteluun.",
       },
       beyond: {
         numero: "05",
         silma: "Tausta",
-        otsikko: "Lyhyesti roolin ulkopuolelta.",
+        otsikko: "NATO, UNIFIL ja Centrian opinnot.",
         johdanto: "Nämä eivät ole työreferenssejä. Ne kertovat, missä olen tottunut vastuuseen ja pitkäjänteiseen harjoitteluun.",
         kohdat: [
           { silma: "Valmennus", otsikko: "Kamppailu-urheilu", teksti: "SM-tason vapaaottelija, brasilialaisen jujutsun purppuravyö ja valmentaja. Urheilijana ja valmentajana vuodesta 2013." },
           { silma: "Yrittäjyys", otsikko: "BULI ja Buli Gear", teksti: "Vuosina 2022–2024 vapaa-ajan vaatteita, kamppailu-urheilun maahantuontia ja verkkokauppa." },
-          { silma: "Palvelus", otsikko: "Kansainvälinen palvelus", teksti: "Aliupseeri NATO-operaatiossa ja UNIFIL-rauhanturvaaja Libanonissa ja Irakissa. Hyvinvointiprojektin vetäjä 2023–2024." },
-          { silma: "Opinnot", otsikko: "Opinnot käynnissä", teksti: "Centria-ammattikorkeakoulu, tradenomi (AMK), tietojenkäsittely. Opinnot käynnissä 2026–2029, ei valmista tutkintoa. Lisäksi rakennusmestariopintoja (2022–2023) ja yhteiskuntatieteiden opintoja Lapin yliopistossa (2020–2021). Elements of AI: Helsingin yliopisto ja MinnaLearn." },
+          { silma: "Palvelus", otsikko: "NATO ja UNIFIL", teksti: "Aliupseeri NATO-operaatiossa ja UNIFIL-rauhanturvaaja Libanonissa ja Irakissa. Hyvinvointiprojektin vetäjä 2023–2024." },
+          { silma: "Opinnot", otsikko: "Centria, opinnot käynnissä", teksti: "Centria-ammattikorkeakoulu, tradenomi (AMK), tietojenkäsittely. Opinnot käynnissä 2026–2029, ei valmista tutkintoa. Lisäksi rakennusmestariopintoja (2022–2023) ja yhteiskuntatieteiden opintoja Lapin yliopistossa (2020–2021). Elements of AI: Helsingin yliopisto ja MinnaLearn." },
         ],
         huom: "",
       },
       contact: {
         numero: "06",
         silma: "Yhteys",
-        otsikko1: "Jutellaan, jos asia koskee tiimiä,",
-        otsikko2: "myyntiä tai työn kulkua.",
+        otsikko1: "Myyntitiimi, B2B-kauppa ja ERP.",
+        otsikko2: "Sähköposti tai LinkedIn.",
         johdanto: "Sähköposti on suorin reitti. LinkedIn käy myös.",
         nappi: "Avaa LinkedIn-profiili",
         kopioi: "Kopioi sähköposti",
@@ -399,24 +399,24 @@ window.SIVUN_SISALTO = {
       },
       hero: {
         ylateksti: "Sales team lead · Webman Oy",
-        otsikko: "I lead a sales team, not only my own sales.",
+        otsikko: "I lead Webman Oy’s sales team, not only my own sales.",
         ingressi: "I work at Webman Oy as the sales team lead. The work includes opening an office, hiring and the daily work of sales. I want the team to share a way of working, and the customer’s need to stay visible after the deal.",
         linkedinNappi: "Get in touch",
         yhteysKohde: "#yhteys",
         selaaNappi: "See the experience",
         selaaKohde: "#kokemus",
         allekirjoitus: "Joakim Rydenfelt",
-        luku: "Over €300,000",
+        luku: "Over €350,000",
         lukuSelite: "in SaaS sales in 2026 (as of November 2026)",
-        summa: 300000,
+        summa: 350000,
         jarjestelma: {
-          kuvaus: "Customers, sales, tasks and information in one picture.",
+          kuvaus: "Customers, sales, tasks and information on one chain.",
           ruudunlukija: "Four cards — customers, sales, tasks and information — settle into one view. The labels can be read without the animation.",
           kortit: [
-            { id: "asiakkaat", nro: "01", nimi: "Customers", ala: "Whose need this is" },
-            { id: "myynti", nro: "02", nimi: "Sales", ala: "What gets agreed" },
-            { id: "tyotehtavat", nro: "03", nimi: "Tasks", ala: "What gets done" },
-            { id: "tieto", nro: "04", nimi: "Information", ala: "What travels along" },
+            { id: "asiakkaat", nro: "01", nimi: "Customers", ala: "The customer’s need" },
+            { id: "myynti", nro: "02", nimi: "Sales", ala: "The agreed deal" },
+            { id: "tyotehtavat", nro: "03", nimi: "Tasks", ala: "The work to be done" },
+            { id: "tieto", nro: "04", nimi: "Information", ala: "What stays with the job" },
           ],
         },
       },
@@ -431,7 +431,7 @@ window.SIVUN_SISALTO = {
       puhutaan: "Get in touch",
       johtaminen: {
         silma: "Leadership",
-        otsikko: "A shared direction shows up in the daily work.",
+        otsikko: "Office launch, hiring and the daily work of sales.",
         kappaleet: [
           "For me, leadership is organising the team’s work. It shows up in hiring, in daily routines and in everyone knowing the next step.",
           "At Webman the work includes opening an office, hiring and the daily work of sales. I don’t lead with a separate speech. I lead by how the work is done together: what was agreed, who does it and how the customer’s matter moves forward.",
@@ -440,7 +440,7 @@ window.SIVUN_SISALTO = {
       },
       myynti: {
         silma: "Sales",
-        otsikko: "First I find out what the customer is trying to get sorted.",
+        otsikko: "The customer’s need before a feature list.",
         kappaleet: [
           "In B2B software sales I ask what in the work needs to be put right. In a demo I explain what the software changes in the day-to-day, not a list of features on their own.",
           "The same approach has been there in onboarding Jobi customers: the next step stays clear, so the deal does not remain a promise on its own. Before that I did customer success and campaigns for JCAD’s estimating SaaS in Finland and Sweden, and solution sales for Moontalk’s B2B communication services.",
@@ -448,7 +448,7 @@ window.SIVUN_SISALTO = {
       },
       teknologia: {
         silma: "Technology",
-        otsikko: "Write the information once.",
+        otsikko: "Quote, work order, delivery and invoice.",
         kappaleet: [
           "In field work the customer, the work order, the job and the invoice are one piece of work. CRM and ERP help only when the information does not break between the steps. I am interested in the system as practical work, not as a list of terms.",
           "You can try that idea in the example below. The same customer, job and sum travel from the quote to the billing summary. It is an invented example, not an ERP in use and not a system delivered to a customer.",
@@ -457,7 +457,7 @@ window.SIVUN_SISALTO = {
       },
       sertifikaatit: {
         silma: "Certificates",
-        otsikko: "End to end, in the studies too.",
+        otsikko: "SAP Learning, intermediate: end-to-end processes.",
         johdanto: "The SAP course goes through the same business processes I talk about in the flow of work. The result can be verified.",
         kesken: "Further SAP studies are in progress. I will add them here when they are completed.",
         tilaValmis: "Completed",
@@ -501,8 +501,8 @@ window.SIVUN_SISALTO = {
       },
       work: {
         numero: "02",
-        silma: "Own examples",
-        otsikko: "Own examples",
+        silma: "Own work",
+        otsikko: "The chat, this page and a process example.",
         johdanto: "These are not client engagements. They show how I see the flow of work, and how I put together a small thing that works.",
         tila: "Situation",
         rooliOtsikko: "Role",
@@ -555,7 +555,7 @@ window.SIVUN_SISALTO = {
             esikatselu: "Illustrative demo",
             polku: "Quote → Work order",
             polkuAla: "Delivery → Invoice",
-            nimi: "The chain of work",
+            nimi: "Quote, work order and invoice",
             ongelma: "ERP talk easily becomes a list of terms. That does not show what the information does in the work.",
             rooli: "My own sketch. Not a client project and not a system in production.",
             teko: "I made a browser example where the quote, the work order, the finished job and the billing summary use the same facts.",
@@ -580,17 +580,17 @@ window.SIVUN_SISALTO = {
         kohdat: [
           { nimi: "AI Joakim" },
           { nimi: "This portfolio" },
-          { nimi: "The chain of work" },
+          { nimi: "Quote, work order and invoice" },
         ],
       },
       business: {
         numero: "03",
         silma: "Technology",
-        otsikko: "The information travels along",
+        otsikko: "The same facts from quote to invoice.",
         johdanto: "The same information does not need to be written again at every step.",
       },
       demo: {
-        otsikko: "The information travels along",
+        otsikko: "The same facts from quote to invoice.",
         johdanto: "The same information does not need to be written again at every step.",
         alue: "Steps of the work",
         huom: "An invented example. This is not an ERP in use and not a project delivered to a customer.",
@@ -630,8 +630,8 @@ window.SIVUN_SISALTO = {
       },
       kokemus: {
         silma: "Experience",
-        otsikko: "Where this work has happened.",
-        esimerkit: "Own examples",
+        otsikko: "Webman Oy, JCAD, Fission and Moontalk.",
+        esimerkit: "The chat, this page and a process example.",
         rivit: [
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Sales team lead (Sales Team Lead)", teksti: "Opening an office, hiring and day-to-day B2B sales." },
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Client solutions specialist (Client Solutions Specialist)", teksti: "Consultative sales and onboarding for Jobi customers." },
@@ -643,7 +643,7 @@ window.SIVUN_SISALTO = {
       experience: {
         numero: "04",
         silma: "Experience",
-        otsikko: "Where this work has happened.",
+        otsikko: "Webman Oy, JCAD, Fission and Moontalk.",
         rivit: [
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Sales team lead (Sales Team Lead)", teksti: "Opening an office, hiring and day-to-day B2B sales." },
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Client solutions specialist (Client Solutions Specialist)", teksti: "Consultative sales and onboarding for Jobi customers." },
@@ -664,21 +664,21 @@ window.SIVUN_SISALTO = {
       beyond: {
         numero: "05",
         silma: "Background",
-        otsikko: "Briefly, outside the role.",
+        otsikko: "NATO, UNIFIL and Centria studies.",
         johdanto: "These are not work references. They are where I have got used to responsibility and steady practice.",
         kohdat: [
           { silma: "Coaching", otsikko: "Combat sports", teksti: "National-level MMA competitor, Brazilian jiu-jitsu purple belt and coach. Athlete and coach since 2013." },
           { silma: "Entrepreneurship", otsikko: "BULI and Buli Gear", teksti: "From 2022 to 2024: leisurewear, combat-sports imports and an online shop." },
-          { silma: "Service", otsikko: "International service", teksti: "NCO in a NATO operation and UNIFIL peacekeeper in Lebanon and Iraq. Head of a welfare project, 2023–2024." },
-          { silma: "Studies", otsikko: "Studies in progress", teksti: "Centria University of Applied Sciences, BBA in Business Information Technology. Studies in progress, 2026–2029, not a completed degree. Also studied construction management (2022–2023) and social sciences at the University of Lapland (2020–2021). Elements of AI: University of Helsinki and MinnaLearn." },
+          { silma: "Service", otsikko: "NATO and UNIFIL", teksti: "NCO in a NATO operation and UNIFIL peacekeeper in Lebanon and Iraq. Head of a welfare project, 2023–2024." },
+          { silma: "Studies", otsikko: "Centria, studies in progress", teksti: "Centria University of Applied Sciences, BBA in Business Information Technology. Studies in progress, 2026–2029, not a completed degree. Also studied construction management (2022–2023) and social sciences at the University of Lapland (2020–2021). Elements of AI: University of Helsinki and MinnaLearn." },
         ],
         huom: "",
       },
       contact: {
         numero: "06",
         silma: "Contact",
-        otsikko1: "Let’s talk if it is about a team,",
-        otsikko2: "sales or how the work moves.",
+        otsikko1: "Sales team, B2B deals and ERP.",
+        otsikko2: "Email or LinkedIn.",
         johdanto: "Email is the most direct route. LinkedIn works too.",
         nappi: "Open the LinkedIn profile",
         kopioi: "Copy email",
