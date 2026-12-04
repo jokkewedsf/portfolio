@@ -58,6 +58,8 @@
     });
     const ryhma = document.getElementById("kieli");
     if (ryhma && data.ui && data.ui.kieli) ryhma.setAttribute("aria-label", data.ui.kieli);
+    const logo = document.querySelector(".merkki-kuva");
+    if (logo && data.ui && data.ui.logoAlt) logo.alt = data.ui.logoAlt;
     const vaiheet = (osio.vaiheet || []).map(function (vaihe, indeksi) {
       return "<li><span class=\"virta-nro\" aria-hidden=\"true\">" +
         String(indeksi + 1).padStart(2, "0") + "</span><h3>" +

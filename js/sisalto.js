@@ -56,6 +56,7 @@ window.SIVUN_SISALTO = {
       },
       ui: {
         ohitus: "Siirry sisältöön",
+        logoAlt: "Joakim Rydenfeltin logo",
         avaaValikko: "Avaa valikko",
         suljeValikko: "Sulje valikko",
         uusiValilehti: "avautuu uuteen välilehteen",
@@ -435,6 +436,7 @@ window.SIVUN_SISALTO = {
       },
       ui: {
         ohitus: "Skip to content",
+        logoAlt: "Joakim Rydenfelt's logo",
         avaaValikko: "Open menu",
         suljeValikko: "Close menu",
         uusiValilehti: "opens in a new tab",

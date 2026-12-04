@@ -498,6 +498,8 @@
     if (nappi) nappi.setAttribute("aria-label", valikkoAuki ? data.ui.suljeValikko : data.ui.avaaValikko);
     const ohitus = document.querySelector(".ohitus");
     if (ohitus) ohitus.textContent = data.ui.ohitus;
+    const logo = document.querySelector(".merkki-kuva");
+    if (logo && data.ui.logoAlt) logo.alt = data.ui.logoAlt;
   }
 
   function sidoAvaukset() {
