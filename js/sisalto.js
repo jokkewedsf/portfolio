@@ -312,7 +312,7 @@ window.SIVUN_SISALTO = {
       },
       kokemus: {
         silma: "Kokemus",
-        otsikko: "Webman Oy, JCAD, Fission ja Moontalk.",
+        otsikko: "Webman Oy, JCAD, Fission ja Moontalk sekä kansainvälinen kriisinhallinta.",
         esimerkit: "Chat, tämä sivu ja prosessin esimerkki.",
         rivit: [
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Myyntitiimin vetäjä (Sales Team Lead)", teksti: "Toimipisteen käynnistys, rekrytointi ja B2B-myynti." },
@@ -320,18 +320,22 @@ window.SIVUN_SISALTO = {
           { vuosi: "2022–2026", tyonantaja: "JCAD", rooli: "Asiakasmenestys ja markkinointi", teksti: "Estimointi-SaaS. Asiakasmenestys ja kampanjat Suomessa ja Ruotsissa." },
           { vuosi: "2024–2026", tyonantaja: "Fission Oy", rooli: "Perustajakumppani", teksti: "Myynnin ja markkinoinnin johtamisen konsultointi, yritysilme ja verkkosivut." },
           { vuosi: "2019–2020", tyonantaja: "Moontalk Oy", rooli: "SaaS-myynti", teksti: "B2B-viestintäpalvelut. Tarveanalyysi ja ratkaisumyynti." },
+          { vuosi: "—", tyonantaja: "Kansainvälinen kriisinhallinta", rooli: "Aliupseeri, NATO-operaatio", teksti: "UNIFIL-rauhanturvaaja Libanonissa ja Irakissa." },
+          { vuosi: "2023–2024", tyonantaja: "Head of Welfare", rooli: "Hyvinvointiprojektin vetäjä", teksti: "Projektin vetäminen." },
         ],
       },
       experience: {
         numero: "04",
         silma: "Kokemus",
-        otsikko: "Webman Oy, JCAD, Fission ja Moontalk.",
+        otsikko: "Webman Oy, JCAD, Fission ja Moontalk sekä kansainvälinen kriisinhallinta.",
         rivit: [
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Myyntitiimin vetäjä (Sales Team Lead)", teksti: "Toimipisteen käynnistys, rekrytointi ja B2B-myynti." },
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Asiakasratkaisujen asiantuntija (Client Solutions Specialist)", teksti: "Konsultoiva myynti ja Jobi-asiakkaiden käyttöönotto." },
           { vuosi: "2022–2026", tyonantaja: "JCAD", rooli: "Asiakasmenestys ja markkinointi", teksti: "Estimointi-SaaS. Asiakasmenestys ja kampanjat Suomessa ja Ruotsissa." },
           { vuosi: "2024–2026", tyonantaja: "Fission Oy", rooli: "Perustajakumppani", teksti: "Myynnin ja markkinoinnin johtamisen konsultointi, yritysilme ja verkkosivut." },
           { vuosi: "2019–2020", tyonantaja: "Moontalk Oy", rooli: "SaaS-myynti", teksti: "B2B-viestintäpalvelut. Tarveanalyysi ja ratkaisumyynti." },
+          { vuosi: "—", tyonantaja: "Kansainvälinen kriisinhallinta", rooli: "Aliupseeri, NATO-operaatio", teksti: "UNIFIL-rauhanturvaaja Libanonissa ja Irakissa." },
+          { vuosi: "2023–2024", tyonantaja: "Head of Welfare", rooli: "Hyvinvointiprojektin vetäjä", teksti: "Projektin vetäminen." },
         ],
       },
       tyot: {
@@ -692,7 +696,7 @@ window.SIVUN_SISALTO = {
       },
       kokemus: {
         silma: "Experience",
-        otsikko: "Webman Oy, JCAD, Fission and Moontalk.",
+        otsikko: "Webman Oy, JCAD, Fission and Moontalk, and international crisis management.",
         esimerkit: "The chat, this page and a process example.",
         rivit: [
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Sales team lead (Sales Team Lead)", teksti: "Opening an office, hiring and day-to-day B2B sales." },
@@ -700,18 +704,22 @@ window.SIVUN_SISALTO = {
           { vuosi: "2022–2026", tyonantaja: "JCAD", rooli: "Customer success and marketing", teksti: "Estimating SaaS. Customer success and campaigns in Finland and Sweden." },
           { vuosi: "2024–2026", tyonantaja: "Fission Oy", rooli: "Co-founder", teksti: "Consulting on sales and marketing leadership, identity and websites." },
           { vuosi: "2019–2020", tyonantaja: "Moontalk Oy", rooli: "SaaS sales", teksti: "B2B communication services. Needs analysis and solution selling." },
+          { vuosi: "—", tyonantaja: "International crisis management", rooli: "NCO, NATO operation", teksti: "UNIFIL peacekeeper in Lebanon and Iraq." },
+          { vuosi: "2023–2024", tyonantaja: "Head of Welfare", rooli: "Head of the welfare project", teksti: "Leading the project." },
         ],
       },
       experience: {
         numero: "04",
         silma: "Experience",
-        otsikko: "Webman Oy, JCAD, Fission and Moontalk.",
+        otsikko: "Webman Oy, JCAD, Fission and Moontalk, and international crisis management.",
         rivit: [
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Sales team lead (Sales Team Lead)", teksti: "Opening an office, hiring and day-to-day B2B sales." },
           { vuosi: "2026", tyonantaja: "Webman Oy", rooli: "Client solutions specialist (Client Solutions Specialist)", teksti: "Consultative sales and onboarding for Jobi customers." },
           { vuosi: "2022–2026", tyonantaja: "JCAD", rooli: "Customer success and marketing", teksti: "Estimating SaaS. Customer success and campaigns in Finland and Sweden." },
           { vuosi: "2024–2026", tyonantaja: "Fission Oy", rooli: "Co-founder", teksti: "Consulting on sales and marketing leadership, identity and websites." },
           { vuosi: "2019–2020", tyonantaja: "Moontalk Oy", rooli: "SaaS sales", teksti: "B2B communication services. Needs analysis and solution selling." },
+          { vuosi: "—", tyonantaja: "International crisis management", rooli: "NCO, NATO operation", teksti: "UNIFIL peacekeeper in Lebanon and Iraq." },
+          { vuosi: "2023–2024", tyonantaja: "Head of Welfare", rooli: "Head of the welfare project", teksti: "Leading the project." },
         ],
       },
       tyot: {

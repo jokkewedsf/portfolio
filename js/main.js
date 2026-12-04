@@ -471,9 +471,15 @@
 
   function rakennaFooter() {
     if (!footer) return;
+    const alt = data.ui && data.ui.logoAlt ? data.ui.logoAlt : "";
     footer.innerHTML =
-      "<p>Joakim Rydenfelt</p><p>" + esc(data.footer.rivi) + "</p>" +
-      ulkoinen(data.yhteys.github.osoite, data.footer.github, "alatunniste-linkki");
+      '<figure class="alatunniste-logo"><picture>' +
+      '<source srcset="assets/logo/logo.webp?v=20261204e" type="image/webp">' +
+      '<img class="alatunniste-kuva" src="assets/logo/logo.png?v=20261204e" width="512" height="312" alt="' + esc(alt) + '">' +
+      "</picture></figure>" +
+      '<div class="alatunniste-sisus"><p>Joakim Rydenfelt</p><p>' + esc(data.footer.rivi) + "</p>" +
+      ulkoinen(data.yhteys.github.osoite, data.footer.github, "alatunniste-linkki") +
+      "</div>";
   }
 
   function paivitaKieli() {

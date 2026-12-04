@@ -759,14 +759,27 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
 .alatunniste {
   background: var(--tumma);
   border-top: 1px solid var(--viiva);
+  padding-block: 40px 28px;
 }
 
-.alatunniste-sisus, .alatunniste {
+.alatunniste-logo {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 28px;
+}
+
+.alatunniste-kuva {
+  display: block;
+  height: 120px;
+  width: auto;
+  max-width: min(100%, 280px);
+}
+
+.alatunniste-sisus {
   display: grid;
   grid-template-columns: 1fr 1.4fr 1fr;
   gap: 16px;
   align-items: center;
-  padding-block: 28px;
 }
 
 .alatunniste p { margin: 0; color: var(--himmea); font-size: 14px; }
@@ -792,7 +805,8 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
   .osio-johdanto, .yhteys-oikea, .alatunniste p:last-child, .alatunniste-linkki { justify-self: start; }
   .yhteys h2 { font-size: 46px; }
   .esikatselu-iso { font-size: 48px; }
-  .alatunniste, .alatunniste-sisus { grid-template-columns: 1fr; }
+  .alatunniste-sisus { grid-template-columns: 1fr; }
+  .alatunniste-kuva { height: 80px; }
 }
 
 @media (max-width: 860px) {
