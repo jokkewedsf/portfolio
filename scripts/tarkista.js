@@ -122,6 +122,9 @@ if (!data) {
   }
   if (data.katalogi[0].polku !== "ratkaisut/chatbot/") fail("Chatbotin polku on väärä");
   const teksti = JSON.stringify(data);
+  if (/UNIFIL-rauhanturvaaja Libanonissa ja Irakissa|NATO-operaatio|NCO, NATO|peacekeeper in Lebanon and Iraq/.test(teksti)) {
+    fail("Palvelusteksti sekoittaa UNIFILin ja Irakin");
+  }
   ["Paikkamerkki", "Esimerkkiprojekti", "seuraajaa", "Open to work", "software engineer", "ohjelmistokehittäjä"].forEach(function (kielletty) {
     if (teksti.toLowerCase().includes(kielletty.toLowerCase())) fail("Sisältö sisältää kielletyn tekstin: " + kielletty);
   });

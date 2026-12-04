@@ -413,7 +413,7 @@
       const viive = Math.min(indeksi, 3) * 60;
       return '<li class="liike" style="--viive:' + viive + 'ms"><span class="vuosi">' + esc(rivi.vuosi) + "</span>" +
         "<div><p class=\"tyonantaja\">" + esc(rivi.tyonantaja) + "</p>" +
-        '<p class="rooli">' + esc(rivi.rooli) + "</p></div>" +
+        (rivi.rooli ? '<p class="rooli">' + esc(rivi.rooli) + "</p>" : "") + "</div>" +
         "<p>" + esc(rivi.teksti) + "</p></li>";
     }).join("");
     return osioAlku("kokemus", osio.silma, osio.otsikko) +
@@ -474,8 +474,8 @@
     const alt = data.ui && data.ui.logoAlt ? data.ui.logoAlt : "";
     footer.innerHTML =
       '<figure class="alatunniste-logo"><picture>' +
-      '<source srcset="assets/logo/logo.webp?v=20261204e" type="image/webp">' +
-      '<img class="alatunniste-kuva" src="assets/logo/logo.png?v=20261204e" width="512" height="312" alt="' + esc(alt) + '">' +
+      '<source srcset="assets/logo/logo.webp?v=20261204f" type="image/webp">' +
+      '<img class="alatunniste-kuva" src="assets/logo/logo.png?v=20261204f" width="512" height="312" alt="' + esc(alt) + '">' +
       "</picture></figure>" +
       '<div class="alatunniste-sisus"><p>Joakim Rydenfelt</p><p>' + esc(data.footer.rivi) + "</p>" +
       ulkoinen(data.yhteys.github.osoite, data.footer.github, "alatunniste-linkki") +
