@@ -105,7 +105,7 @@ a { color: inherit; }
 
 .navigaatio {
   display: flex;
-  gap: 28px;
+  gap: 18px;
 }
 
 .navigaatio a {
@@ -466,6 +466,62 @@ h1 {
 .sertifikaatti-kuvaus { margin-top: 14px; font-size: 16px; line-height: 1.55; }
 .sertifikaatti-taidot { margin-top: 18px; }
 .sertifikaatti-kesken { max-width: 40rem; }
+
+.suositus-lista { display: grid; gap: 16px; }
+.suositus {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 24px;
+  background: var(--kortti);
+  border: 1px solid var(--viiva);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.suositus:hover,
+.suositus:focus-within {
+  transform: translateY(-4px);
+  border-color: rgba(217, 155, 122, 0.7);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), 0 0 28px rgba(217, 155, 122, 0.12);
+}
+html.liike-kaytossa .suositus.liike {
+  transition: opacity 420ms ease, transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  transition-delay: var(--viive, 0ms);
+}
+html.liike-kaytossa .suositus.liike:hover,
+html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
+.suositus-merkki {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  border: 1px solid var(--viiva-vahva);
+  border-radius: 50%;
+  color: var(--aksentti);
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1;
+}
+.suositus h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.suositus-rooli { margin: 4px 0 0; color: var(--teksti); font-size: 15px; }
+.suositus-meta, .suositus-kieli { margin: 6px 0 0; color: var(--himmea); font-size: 13px; }
+.suositus-kieli { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.suositus blockquote { margin: 14px 0 0; }
+.suositus blockquote p { margin: 0; color: var(--teksti); font-size: 16px; line-height: 1.6; }
+@media (max-width: 640px) {
+  .suositus { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .suositus { transition: none; }
+  .suositus:hover, .suositus:focus-within { transform: none; }
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .sertifikaatti:hover .sertifikaatti-kuva,
   .sertifikaatti:focus-within .sertifikaatti-kuva { transform: rotate(-1.25deg) translateY(-2px); }

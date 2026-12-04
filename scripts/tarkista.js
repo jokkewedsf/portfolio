@@ -64,7 +64,7 @@ if (!data) {
       if (!projekti.nimi || !projekti.organisaatio || !projekti.rooli) fail(koodi + " työkortilta puuttuu nimi");
       if (projekti.linkki) fail(koodi + " työkortissa on vahvistamaton linkki");
     });
-    const osiot = ["johtaminen", "myynti", "teknologia", "sertifikaatit", "kokemus", "yhteys"];
+    const osiot = ["johtaminen", "myynti", "teknologia", "sertifikaatit", "kokemus", "suosittelut", "yhteys"];
     if (!sivu.valitut || !Array.isArray(sivu.valitut.kohdat) || sivu.valitut.kohdat.length !== 3) {
       fail(koodi + ": valittuja töitä pitää olla kolme");
     }
@@ -107,6 +107,14 @@ if (!data) {
   });
   if (!kielet.fi.sertifikaatit || !/käynnissä/.test(kielet.fi.sertifikaatit.kesken || "")) {
     fail("SAP-opintojen kesken-rivi puuttuu");
+  }
+  const suositukset = data.suositukset || [];
+  if (suositukset.length !== 5) fail("Suosituksia pitää olla viisi");
+  const suositusTeksti = JSON.stringify(suositukset);
+  if (/0407769900|moontalk\.com|@/.test(suositusTeksti)) fail("Suosituksissa on yhteystieto");
+  const odotetutNimet = ["Aabel Koivukangas", "Emma Rautakoski", "Darryl Stafford", "Jaakko Kärnä", "Severi Suomala"];
+  if (suositukset.map(function (kohta) { return kohta.nimi; }).join("|") !== odotetutNimet.join("|")) {
+    fail("Suosittelijoiden nimet tai järjestys ovat väärin");
   }
   if (kielet.fi.contact.kopioitu !== "Kopioitu") fail("Kopioinnin palaute puuttuu");
   if (!Array.isArray(data.katalogi) || data.katalogi.length !== 1 || data.katalogi[0].id !== "chatbot") {

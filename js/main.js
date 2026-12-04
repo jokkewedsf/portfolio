@@ -252,6 +252,36 @@
     );
   }
 
+  function nimikirjaimet(nimi) {
+    return String(nimi || "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (osa) {
+      return osa.charAt(0).toLocaleUpperCase("fi");
+    }).join("");
+  }
+
+  function suosittelut() {
+    const osio = data.suosittelut;
+    const lista = (juuri.suositukset || []);
+    if (!osio) return "";
+    const kortit = lista.map(function (kohta, indeksi) {
+      const huom = osio.kieliHuom && osio.kieliHuom[kohta.kieli];
+      const viive = Math.min(indeksi, 3) * 60;
+      return (
+        '<article class="suositus liike" style="--viive:' + viive + 'ms">' +
+        '<p class="suositus-merkki" aria-hidden="true">' + esc(nimikirjaimet(kohta.nimi)) + "</p>" +
+        "<div><h3>" + esc(kohta.nimi) + "</h3>" +
+        '<p class="suositus-rooli">' + esc(kohta.rooli) + "</p>" +
+        '<p class="suositus-meta">' + esc(kohta.paiva) + (kohta.suhde ? " · " + esc(kohta.suhde) : "") + "</p>" +
+        (huom ? '<p class="suositus-kieli">' + esc(huom) + "</p>" : "") +
+        '<blockquote><p>' + esc(kohta.lainaus) + "</p></blockquote></div></article>"
+      );
+    }).join("");
+    return osioAlku("suosittelut", osio.silma, osio.otsikko) +
+      (osio.johdanto ? '<p class="proosa-johdanto">' + esc(osio.johdanto) + "</p>" : "") +
+      '<div class="suositus-lista">' + kortit + "</div>" +
+      (osio.osoite ? '<p class="tyo-linkit">' + ulkoinen(osio.osoite, osio.linkki, "tekstilinkki aksentti") + "</p>" : "") +
+      "</section>";
+  }
+
   function sertifikaatit() {
     const osio = data.sertifikaatit;
     if (!osio) return "";
@@ -736,7 +766,7 @@
     suljeDialogi(false);
     data = juuri.kielet[kieli];
     paivitaKieli();
-    main.innerHTML = hero() + johtaminen() + myynti() + teknologia() + sertifikaatit() + kokemus() + tausta() + yhteys();
+    main.innerHTML = hero() + johtaminen() + myynti() + teknologia() + sertifikaatit() + kokemus() + tausta() + suosittelut() + yhteys();
     rakennaNav();
     rakennaFooter();
     sidoAvaukset();
