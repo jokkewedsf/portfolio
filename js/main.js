@@ -210,13 +210,31 @@
     );
   }
 
+  function kenttaKutsu() {
+    const k = data.kentta;
+    if (!k || !k.demo || !k.demoTeksti) return "";
+    const lahde = k.lahde && k.lahdeTeksti ? ulkoinen(k.lahde, k.lahdeTeksti, "tekstilinkki") : "";
+    return (
+      '<aside class="kentta" id="kentta" aria-labelledby="kentta-otsikko">' +
+      '<div class="kentta-teksti">' +
+      '<p class="silma">' + esc(k.silma) + "</p>" +
+      '<h3 id="kentta-otsikko">' + esc(k.otsikko) + "</h3>" +
+      "<p>" + esc(k.teksti) + "</p>" +
+      "</div>" +
+      '<div class="kentta-toiminnot">' +
+      ulkoinen(k.demo, k.demoTeksti, "nappi") +
+      lahde +
+      "</div></aside>"
+    );
+  }
+
   function teknologia() {
     const osio = data.teknologia;
     const demoOsio = data.demo;
     return osioAlku("teknologia", osio.silma, osio.otsikko) + proosa(osio.kappaleet) +
       ankkuri("prosessi") + ankkuri("business") +
       '<div class="demo-otsikko"><h3>' + esc(demoOsio.otsikko) + "</h3><p>" + esc(demoOsio.johdanto) + "</p></div>" +
-      demoKuori() + "</section>";
+      demoKuori() + kenttaKutsu() + "</section>";
   }
 
   function sertifikaattiKortti(kohta, osio) {

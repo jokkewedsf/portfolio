@@ -302,6 +302,15 @@ window.SIVUN_SISALTO = {
         laskuIlmoitus: "Työ merkitty valmiiksi. Laskutusyhteenveto käyttää samaa asiakasta, työtä ja esimerkkisummaa.",
         alustus: "Palattu alkuun. Tarjous on taas auki.",
       },
+      kentta: {
+        silma: "Tuotedemo",
+        otsikko: "Kenttä",
+        teksti: "Kenttä on oma tuotedemoni kenttä- ja kotipalveluyritykselle Suomessa: tarjous, työ, tunnit ja lasku samassa työtilassa, ALV 25,5 %, viitenumero ja arvio kotitalousvähennyksestä. Se on toimiva selaindemo esimerkkiyrityksellä Nordic Service Oy, tiedot pysyvät vain sinun selaimessasi, eikä tätä ole toimitettu asiakkaan ERP:ksi.",
+        demo: "https://jokkewedsf.github.io/tehty.io/",
+        demoTeksti: "Avaa Kenttä-demo",
+        lahde: "https://github.com/jokkewedsf/tehty.io",
+        lahdeTeksti: "Lähdekoodi GitHubissa",
+      },
       suosittelut: {
         silma: "Suosittelut",
         otsikko: "Viisi suositusta LinkedInistä.",
@@ -687,6 +696,15 @@ window.SIVUN_SISALTO = {
         laskuTeksti: "The work is marked done. The summary has the same customer, the same work and the same example sum as the quote.",
         laskuIlmoitus: "Work marked done. The billing summary uses the same customer, work and example sum.",
         alustus: "Back to the start. The quote is open again.",
+      },
+      kentta: {
+        silma: "Product demo",
+        otsikko: "Kenttä",
+        teksti: "Kenttä is my own product demo for a field and home-service company in Finland: quote, job, hours and invoice in one workspace, with 25.5% VAT, a reference number and a household-deduction estimate. It is a working browser demo with the sample company Nordic Service Oy, the data stays only in your browser, and this has not been delivered as a customer's ERP.",
+        demo: "https://jokkewedsf.github.io/tehty.io/",
+        demoTeksti: "Open the Kenttä demo",
+        lahde: "https://github.com/jokkewedsf/tehty.io",
+        lahdeTeksti: "Source on GitHub",
       },
       suosittelut: {
         silma: "Recommendations",
