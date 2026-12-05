@@ -95,6 +95,20 @@ if (!data) {
   if (kielet.fi.demo.huom !== "Keksitty esimerkki. Tämä ei ole käytössä oleva ERP eikä asiakkaalle toimitettu projekti.") {
     fail("Demon huomautus puuttuu");
   }
+  const kenttaFi = kielet.fi.kentta || {};
+  const kenttaEn = kielet.en.kentta || {};
+  if (kenttaFi.demoTeksti !== "Avaa Kenttä-demo") fail("Kenttä-demon suomenkielinen kutsu puuttuu");
+  if (kenttaFi.lahdeTeksti !== "Lähdekoodi GitHubissa") fail("Kenttä-lähdekoodin suomenkielinen linkki puuttuu");
+  if (kenttaFi.demo !== "https://jokkewedsf.github.io/tehty.io/" || kenttaEn.demo !== kenttaFi.demo) {
+    fail("Kenttä-demon osoite puuttuu");
+  }
+  if (kenttaFi.lahde !== "https://github.com/jokkewedsf/tehty.io" || kenttaEn.lahde !== kenttaFi.lahde) {
+    fail("Kenttä-lähdekoodin osoite puuttuu");
+  }
+  if (!kenttaFi.teksti || !/selaimessasi/.test(kenttaFi.teksti) || !/Nordic Service Oy/.test(kenttaFi.teksti)) {
+    fail("Kenttä-esittely ei kerro selaindemosta");
+  }
+  if (!kenttaEn.teksti || !/only in your browser/.test(kenttaEn.teksti)) fail("Kentän englanninkielinen esittely puuttuu");
   if (kielet.fi.hero.otsikko !== "Vedän Webman Oy:n myyntitiimiä, en pelkästään omaa myyntiä.") fail("Avauksen otsikko puuttuu");
   ["fi", "en"].forEach(function (koodi) {
     const lista = kielet[koodi] && kielet[koodi].sertifikaatit && kielet[koodi].sertifikaatit.kohdat;
@@ -180,6 +194,13 @@ erpJarjestys.forEach(function (nimi) {
   if (kohta < 0 || kohta < edellinen) fail("noscript-listasta puuttuu tai järjestys on väärä: " + nimi);
   edellinen = kohta;
 });
+if (!main.includes('class="kentta"') || !main.includes("ulkoinen(k.demo")) {
+  fail("Kenttä-kutsu ei renderöidy prosessiosion viereen");
+}
+if (!html.includes('href="https://jokkewedsf.github.io/tehty.io/"') || !/rel="noopener/.test(html)) {
+  fail("noscript-varasta puuttuu Kenttä-demo");
+}
+if (/<iframe\b/i.test(html + "\n" + main + "\n" + css)) fail("Sivu upottaa iframen");
 
 const neljasataa = lue("404.html");
 const robotit = lue("robots.txt");
