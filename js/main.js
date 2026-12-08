@@ -74,6 +74,7 @@
       '<a class="nappi" href="' + esc(h.yhteysKohde || "#yhteys") + '">' + esc(h.linkedinNappi) + "</a>" +
       '<a class="tekstilinkki" href="' + esc(h.selaaKohde || "#kokemus") + '">' + esc(h.selaaNappi) + ' <span aria-hidden="true">↓</span></a>' +
       "</div>" +
+      (h.luku ? '<p class="luku-huom hero-luku"><span class="luku-iso">' + esc(h.luku) + '</span> <span class="luku-selite">' + esc(h.lukuSelite) + ".</span></p>" : "") +
       '<p class="allekirjoitus">' + esc(h.allekirjoitus) + "</p>" +
       "</div>" +
       '<div class="jarjestelma" id="jarjestelma">' +
@@ -125,8 +126,7 @@
 
   function myynti() {
     const osio = data.myynti;
-    return osioAlku("myynti", osio.silma, osio.otsikko) + proosa(osio.kappaleet) +
-      '<p class="luku-huom"><span class="luku-iso">' + esc(data.hero.luku) + '</span> <span class="luku-selite">' + esc(data.hero.lukuSelite) + ".</span></p></section>";
+    return osioAlku("myynti", osio.silma, osio.otsikko) + proosa(osio.kappaleet) + "</section>";
   }
 
   function tyolinkki(href, teksti, ulko) {
@@ -199,7 +199,7 @@
       '<dl class="demo-tiedot">' +
       "<div><dt>" + esc(d.tilaOtsikko) + '</dt><dd id="demo-tila-arvo"></dd></div>' +
       "<div><dt>" + esc(d.asiakasOtsikko) + "</dt><dd>" + esc(d.asiakas) +
-      ' <span class="demo-badge">' + esc(d.asiakasMerkki) + "</span></dd></div>" +
+      (d.asiakasMerkki ? ' <span class="demo-badge">' + esc(d.asiakasMerkki) + "</span>" : "") + "</dd></div>" +
       "<div><dt>" + esc(d.tyoOtsikko) + "</dt><dd>" + esc(d.tyo) + "</dd></div>" +
       "<div><dt>" + esc(d.hintaOtsikko) + "</dt><dd>" + esc(d.hinta) +
       ' <span class="demo-lisa">' + esc(d.hintaSelite) + "</span></dd></div>" +
@@ -466,7 +466,11 @@
     return (
       '<section class="yhteys liike" id="yhteys" tabindex="-1">' +
       ankkuri("contact") +
-      "<div><p class=\"silma\">" + esc(osio.silma) + "</p>" +
+      '<picture class="yhteys-kuva">' +
+      '<source type="image/webp" srcset="assets/kuvat/joakim-muotokuva.webp 1x, assets/kuvat/joakim-muotokuva@2x.webp 2x">' +
+      '<img src="assets/kuvat/joakim-muotokuva@2x.webp" width="271" height="420" loading="lazy" decoding="async" alt="' + esc(osio.kuvaAlt || "") + '">' +
+      "</picture>" +
+      "<div class=\"yhteys-teksti\"><p class=\"silma\">" + esc(osio.silma) + "</p>" +
       "<h2>" + esc(osio.otsikko1) + "<br>" + esc(osio.otsikko2) + "</h2>" +
       "<p>" + esc(osio.johdanto) + "</p></div>" +
       '<div class="yhteys-oikea">' +

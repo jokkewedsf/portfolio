@@ -19,7 +19,7 @@ function lue(rel) {
   return fs.readFileSync(tiedosto, "utf8");
 }
 
-["js/sisalto.js", "js/main.js", "js/keskustelu.js", "js/tausta.js", "js/erp.js"].forEach(function (tiedosto) {
+["js/sisalto.js", "js/main.js", "js/keskustelu.js", "js/tausta.js", "js/ratkaisu.js"].forEach(function (tiedosto) {
   const tulos = spawnSync(process.execPath, ["--check", path.join(juuri, tiedosto)], { encoding: "utf8" });
   if (tulos.status !== 0) fail(tiedosto + " ei ole kelvollista JavaScriptiä:\n" + (tulos.stderr || tulos.stdout));
 });
@@ -181,7 +181,7 @@ const html = lue("index.html");
 const css = lue("css/styles.css");
 const main = lue("js/main.js");
 const tausta = lue("js/tausta.js");
-const lahde = [html, css, main, tausta, lue("js/erp.js")].join("\n");
+const lahde = [html, css, main, tausta].join("\n");
 if (lahde.includes("piirraToripolliisi") || lahde.includes("Toripolliisi")) fail("Toripolliisi on yhä mukana");
 if (!html.includes('id="kieli"') || !main.includes("localStorage")) fail("Kielivalinta puuttuu");
 if (!/mailto:/.test(main)) fail("Sähköpostilinkki puuttuu");
@@ -230,6 +230,7 @@ function vaadiVersio(lahde, nimi) {
   });
 }
 vaadiVersio(html, "index.html");
+if (/fonts\.(googleapis|gstatic)\.com/.test(html + tuoteSivu + css)) fail("Fontit pitää ladata omalta sivustolta, ei Google Fontsista");
 vaadiVersio(tuoteSivu, "ratkaisut/chatbot/index.html");
 if (!html.includes("Keskustele tekoäly-Joakimin kanssa — vastaukset tuottaa tekoäly Joakimin omien vastausten pohjalta")) {
   fail("noscript-varasta puuttuu tekoälymerkintä");
@@ -269,17 +270,22 @@ if (/href\s*=\s*"#"/.test(lahde) || /href\s*=\s*'#'/.test(lahde)) {
 if (/javascript\s*:/i.test(lahde)) fail("Lähde sisältää javascript:-osoitteen");
 
 [
-  "fonts/fraunces-latin-wght-normal.woff2",
-  "fonts/fraunces-latin-wght-italic.woff2",
-  "fonts/outfit-latin-wght-normal.woff2",
-  "fonts/OFL-fraunces.txt",
-  "fonts/OFL-outfit.txt",
-  "assets/favicon.svg",
+  "fonts/inter-latin-400-normal.woff2",
+  "fonts/inter-latin-500-normal.woff2",
+  "fonts/instrument-serif-latin-400-normal.woff2",
+  "fonts/instrument-serif-latin-400-italic.woff2",
+  "fonts/ibm-plex-mono-latin-400-normal.woff2",
+  "fonts/ibm-plex-mono-latin-500-normal.woff2",
+  "fonts/OFL-inter.txt",
+  "fonts/OFL-instrument-serif.txt",
+  "fonts/OFL-ibm-plex-mono.txt",
+  "assets/jakokuva.png",
+  "assets/kuvat/joakim-muotokuva.webp",
+  "assets/kuvat/joakim-muotokuva@2x.webp",
   "assets/logo/logo.webp",
   "assets/logo/logo.png",
   "assets/logo/favicon-32.png",
   "assets/logo/apple-touch-icon.png",
-  "assets/rae.png",
   "css/styles.css",
   "js/sisalto.js",
   "js/main.js",
