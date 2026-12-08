@@ -82,10 +82,23 @@
       tervehdys.hidden = false;
       return;
     }
+    // Pienellä näytöllä tervehdys peittäisi yhteysosion, joten se väistyy sen ajaksi.
+    // Osio haetaan joka kerta uudelleen, koska kielen vaihto rakentaa sen uudestaan.
+    let ohiAvauksen = false;
+    function yhteysNakyvissa() {
+      const yhteys = document.getElementById("yhteys");
+      if (!yhteys || !mobiili()) return false;
+      const r = yhteys.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0;
+    }
     function tarkista() {
-      if (window.scrollY < window.innerHeight * 0.6) return;
-      window.removeEventListener("scroll", tarkista);
-      if (!tervehdysKiinni() && !auki) tervehdys.hidden = false;
+      if (window.scrollY >= window.innerHeight * 0.6) ohiAvauksen = true;
+      if (tervehdysKiinni()) {
+        window.removeEventListener("scroll", tarkista);
+        tervehdys.hidden = true;
+        return;
+      }
+      tervehdys.hidden = !ohiAvauksen || auki || yhteysNakyvissa();
     }
     window.addEventListener("scroll", tarkista, { passive: true });
     tarkista();

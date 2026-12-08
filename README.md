@@ -11,6 +11,8 @@ Kaksikielinen staattinen sivusto. Julkinen osoite on <https://jokkewedsf.github.
 - `js/keskustelu.js` on tekoäly-Joakimin keskustelu. Osoite on `window.JOAKIM_AI_ENDPOINT` tiedostossa `js/sisalto.js`: `https://joakim-ai.jokkewedsf.workers.dev`.
 - `worker/` on Cloudflare Worker. Ohje on tiedostossa `worker/README.md`.
 - `css/styles.css` on ulkoasu
+- `fonts/` sisältää sivun fontit (Inter, Instrument Serif, IBM Plex Mono). Ne ladataan omalta sivustolta, ei Google Fontsista. Lisenssit ovat samassa kansiossa ja tiedostossa `THIRD-PARTY.md`.
+- `assets/jakokuva.png` näkyy, kun sivun linkki jaetaan esimerkiksi LinkedInissä. Pohja on `scripts/jakokuva.html`.
 - `404.html` näytetään, jos osoite ei vastaa sivua
 
 ## Paikallinen katselu

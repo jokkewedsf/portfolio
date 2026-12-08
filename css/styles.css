@@ -1,3 +1,11 @@
+/* Fontit ladataan omalta sivustolta, ei Google Fontsista. Latin-osajoukko, SIL OFL 1.1 (ks. fonts/). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
 :root {
   --tausta: #191b18;
   --tumma: #121510;
@@ -148,6 +156,13 @@ a { color: inherit; }
 }
 
 .kieli button[aria-pressed="true"] { color: var(--teksti); }
+.kieli button { min-height: 44px; padding: 0 4px; }
+.tyo-linkit .tekstilinkki, .yhteys-nappi, .alatunniste-linkki, .tyo-linkit a, .hero-napit .tekstilinkki, .yhteys-posti {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.tyo-linkit { row-gap: 0; }
 
 .kieli-ero { color: var(--viiva-vahva); }
 
@@ -734,7 +749,7 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
 .yhteys {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1.4fr) minmax(220px, 0.6fr);
   gap: 48px;
   align-items: end;
   margin-top: 80px;
@@ -755,9 +770,13 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
 .yhteys p { max-width: 460px; color: var(--himmea); }
 
 .yhteys-oikea { justify-self: end; text-align: left; }
-/* The scroll anchor is not a grid cell: without this it takes the first
-   column and pushes the heading and the contact links one column over. */
+/* Ankkuri ei saa olla ruudukon solu: muuten se vie ensimmäisen sarakkeen
+   ja siirtää otsikon ja yhteyslinkit sarakkeen verran oikealle. */
 .yhteys > .ankkuri { position: absolute; top: 0; left: 0; }
+.yhteys-kuva { display: block; align-self: end; margin-bottom: -88px; }
+.yhteys-kuva img { display: block; width: 100%; height: auto; }
+.hero-luku { margin-top: 32px; }
+.hero-napit .tekstilinkki { gap: 0.35em; }
 
 .yhteys-nappi { font-size: 20px; font-weight: 500; }
 
@@ -818,6 +837,7 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
   }
   .osio-johdanto, .yhteys-oikea, .alatunniste p:last-child, .alatunniste-linkki { justify-self: start; }
   .yhteys h2 { font-size: 46px; }
+  .yhteys-kuva { width: 150px; margin-bottom: 0; }
   .esikatselu-iso { font-size: 48px; }
   .alatunniste-sisus { grid-template-columns: 1fr; }
   .alatunniste-kuva { height: 80px; }

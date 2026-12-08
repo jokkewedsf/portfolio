@@ -73,7 +73,7 @@ window.SIVUN_SISALTO = {
       hero: {
         ylateksti: "Myyntitiimin vetäjä · Webman Oy",
         otsikko: "Vedän Webman Oy:n myyntitiimiä, en pelkästään omaa myyntiä.",
-        ingressi: "Työskentelen Webman Oy:llä myyntitiimin vetäjänä. Työhöni kuuluu toimipisteen käynnistys, rekrytointi ja myynnin arki. Haluan, että tiimillä on yhteinen tapa tehdä työtä ja että asiakkaan tarve pysyy näkyvissä myös kaupan jälkeen.",
+        ingressi: "Työhöni kuuluu toimipisteen käynnistys, rekrytointi ja myynnin arki. Haluan, että tiimillä on yhteinen tapa tehdä työtä ja että asiakkaan tarve pysyy näkyvissä myös kaupan jälkeen.",
         linkedinNappi: "Ota yhteyttä",
         yhteysKohde: "#yhteys",
         selaaNappi: "Katso kokemus",
@@ -125,7 +125,7 @@ window.SIVUN_SISALTO = {
         otsikko: "Tarjous, työmääräys, toteutus ja lasku.",
         kappaleet: [
           "Kenttätyössä asiakas, työmääräys, toteutus ja laskutus ovat samaa työtä. CRM ja ERP auttavat vain, jos tieto ei katkea vaiheiden välissä. Siksi minua kiinnostaa järjestelmä käytännön työn kannalta, ei termilistana.",
-          "Tätä ajatusta voi kokeilla alla olevassa esimerkissä. Sama asiakas, työ ja summa kulkevat tarjouksesta laskutusyhteenvetoon. Se on keksitty esimerkki, ei käytössä oleva ERP eikä asiakkaalle toimitettu järjestelmä.",
+          "Tätä ajatusta voi kokeilla alla olevassa esimerkissä. Sama asiakas, työ ja summa kulkevat tarjouksesta laskutusyhteenvetoon.",
           "Omissa projekteissa rakennan pieniä, toimivia kokonaisuuksia HTML:llä, CSS:llä ja JavaScriptillä. Sivun kulmassa oleva chat vastaa minusta tietopohjasta, jonka kokoan itse. Opiskelen parhaillaan tietojenkäsittelyn tradenomiksi Centria-ammattikorkeakoulussa. Opinnot ovat käynnissä vuosina 2026–2029, tutkinto ei ole valmis.",
         ],
       },
@@ -177,7 +177,7 @@ window.SIVUN_SISALTO = {
         numero: "02",
         silma: "Omat työt",
         otsikko: "Chat, tämä sivu ja prosessin esimerkki.",
-        johdanto: "Nämä eivät ole asiakastoimeksiantoja. Ne näyttävät, miten hahmotan työn kulkua ja miten kokoan pienen, toimivan kokonaisuuden.",
+        johdanto: "Omia projektejani. Ne näyttävät, miten hahmotan työn kulkua ja miten kokoan pienen, toimivan kokonaisuuden.",
         tila: "Tilanne",
         rooliOtsikko: "Rooli",
         tekoOtsikko: "Mitä tein",
@@ -185,7 +185,7 @@ window.SIVUN_SISALTO = {
         kohdat: [
           {
             esikatselu: "Tekoäly sivun kulmassa",
-            kuva: { src: "assets/tyot/chat.webp?v=20261208a", alt: "Kuvakaappaus: tekoäly-Joakimin keskustelu auki sivun oikeassa reunassa, valmiit kysymykset näkyvissä." },
+            kuva: { src: "assets/tyot/chat.webp?v=20261208b", alt: "Kuvakaappaus: tekoäly-Joakimin keskustelu auki sivun oikeassa reunassa, valmiit kysymykset näkyvissä." },
             kupla: "Mitä olet tehnyt?",
             polku: "Selain → Worker → vastaus",
             nimi: "Tekoäly-Joakim",
@@ -194,7 +194,6 @@ window.SIVUN_SISALTO = {
             teko: "Tein chatin, joka aukeaa sivun kulmasta. Viesti menee Cloudflare Workeriin, ja vastaus syntyy tietopohjasta, jonka kokoan itse. Avain ei ole sivun koodissa.",
             hyotyOtsikko: "Tavoite",
             hyoty: "Kävijä saa vastauksen taustasta ja yhteydenotosta ilman, että minun tarvitsee olla linjoilla.",
-            hyotyTarkenne: "Ei mitattu tulos. Chat ei korvaa keskustelua ihmisen kanssa.",
             tagit: ["JavaScript", "Cloudflare Worker"],
             avaa: true,
             linkinTeksti: "Kokeile chattia",
@@ -205,7 +204,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Oma sivu",
-            kuva: { src: "assets/tyot/sivu.webp?v=20261208a", alt: "Kuvakaappaus tämän portfolion avausnäkymästä." },
+            kuva: { src: "assets/tyot/sivu.webp?v=20261208b", alt: "Kuvakaappaus tämän portfolion avausnäkymästä." },
             esikatseluIso: "Selkeä sivu.",
             nimi: "Tämä portfolio",
             ongelma: "Kaupallinen työ ja omat kokeilut olivat hajallaan. Halusin yhden sivun, josta molemmat näkee.",
@@ -213,7 +212,6 @@ window.SIVUN_SISALTO = {
             teko: "Kokosin sivun HTML:llä, CSS:llä ja JavaScriptillä, ilman sovelluskehystä. Ulkoasun linjasin Figmaan. Tekoäly oli apuna, mutta päätökset siitä, mitä kerron itsestäni, ovat minun.",
             hyotyOtsikko: "Tavoite",
             hyoty: "Kävijä ymmärtää muutamassa minuutissa, mitä teen työkseni ja mitä olen rakentanut itse.",
-            hyotyTarkenne: "Ei mitattu tulos.",
             tagit: ["HTML", "CSS", "JavaScript", "Figma"],
             dialogiNappi: "Avaa kuvaus",
             dialogiOtsikko: "Miten tämä portfolio rakennettiin?",
@@ -229,7 +227,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Havainnollistava demo",
-            kuva: { src: "assets/tyot/erp.webp?v=20261208a", alt: "Kuvakaappaus prosessidemosta: tarjous hyväksytty ja työmääräys luotu samoista tiedoista." },
+            kuva: { src: "assets/tyot/erp.webp?v=20261208b", alt: "Kuvakaappaus prosessidemosta: tarjous hyväksytty ja työmääräys luotu samoista tiedoista." },
             polku: "Tarjous → Työmääräys",
             polkuAla: "Toteutus → Laskutus",
             nimi: "Tarjous, työmääräys ja lasku",
@@ -238,7 +236,6 @@ window.SIVUN_SISALTO = {
             teko: "Tein selaimeen esimerkin, jossa tarjous, työmääräys, valmis työ ja laskutusyhteenveto käyttävät samoja tietoja.",
             hyotyOtsikko: "Tavoite",
             hyoty: "Näyttää, miksi samaa tietoa ei kannata kirjoittaa joka vaiheessa uudelleen.",
-            hyotyTarkenne: "Keksitty esimerkki. En ole toimittanut tätä ERP:nä.",
             tagit: ["HTML", "CSS", "JavaScript"],
             linkki: "#prosessi",
             linkinTeksti: "Siirry demoon",
@@ -285,7 +282,7 @@ window.SIVUN_SISALTO = {
         tyoOtsikko: "Työ",
         hintaOtsikko: "Summa",
         asiakas: "Esimerkkiyritys Oy",
-        asiakasMerkki: "Keksitty asiakas",
+        asiakasMerkki: "",
         tyo: "Kolmen toimipisteen ilmanvaihdon kausihuolto",
         hinta: "2\u00A0400\u00A0€",
         hintaSelite: "Sovittu esimerkkisumma",
@@ -308,7 +305,7 @@ window.SIVUN_SISALTO = {
       kentta: {
         silma: "Tuotedemo",
         otsikko: "Kenttä",
-        teksti: "Kenttä on oma tuotedemoni kenttä- ja kotipalveluyritykselle Suomessa: tarjous, työ, tunnit ja lasku samassa työtilassa, ALV 25,5 %, viitenumero ja arvio kotitalousvähennyksestä. Se on toimiva selaindemo esimerkkiyrityksellä Nordic Service Oy, tiedot pysyvät vain sinun selaimessasi, eikä tätä ole toimitettu asiakkaan ERP:ksi.",
+        teksti: "Kenttä on oma tuotedemoni kenttä- ja kotipalveluyrityksille Suomessa: tarjous, työ, tunnit ja lasku samassa työtilassa, ALV 25,5 %, viitenumero ja arvio kotitalousvähennyksestä. Demossa on esimerkkiyritys Nordic Service Oy, ja tiedot pysyvät vain sinun selaimessasi.",
         demo: "https://jokkewedsf.github.io/tehty.io/",
         demoTeksti: "Avaa Kenttä-demo",
         lahde: "https://github.com/jokkewedsf/tehty.io",
@@ -364,13 +361,13 @@ window.SIVUN_SISALTO = {
       tausta: {
         silma: "Tausta",
         otsikko: "OIR, UNIFIL ja Centrian opinnot.",
-        johdanto: "Nämä eivät ole työreferenssejä. Ne kertovat, missä olen tottunut vastuuseen ja pitkäjänteiseen harjoitteluun.",
+        johdanto: "Näissä olen tottunut vastuuseen ja pitkäjänteiseen harjoitteluun.",
       },
       beyond: {
         numero: "05",
         silma: "Tausta",
         otsikko: "OIR, UNIFIL ja Centrian opinnot.",
-        johdanto: "Nämä eivät ole työreferenssejä. Ne kertovat, missä olen tottunut vastuuseen ja pitkäjänteiseen harjoitteluun.",
+        johdanto: "Näissä olen tottunut vastuuseen ja pitkäjänteiseen harjoitteluun.",
         kohdat: [
           { silma: "Valmennus", otsikko: "Kamppailu-urheilu", teksti: "SM-tason vapaaottelija, brasilialaisen jujutsun purppuravyö ja valmentaja. Urheilijana ja valmentajana vuodesta 2013." },
           { silma: "Yrittäjyys", otsikko: "BULI ja Buli Gear", teksti: "Vuosina 2022–2024 vapaa-ajan vaatteita, kamppailu-urheilun maahantuontia ja verkkokauppa." },
@@ -382,6 +379,7 @@ window.SIVUN_SISALTO = {
       contact: {
         numero: "06",
         silma: "Yhteys",
+        kuvaAlt: "Joakim Rydenfelt",
         otsikko1: "Myyntitiimi, B2B-kauppa ja ERP.",
         otsikko2: "Sähköposti tai LinkedIn.",
         johdanto: "Sähköposti on suorin reitti. LinkedIn käy myös.",
@@ -471,7 +469,7 @@ window.SIVUN_SISALTO = {
       hero: {
         ylateksti: "Sales team lead · Webman Oy",
         otsikko: "I lead Webman Oy’s sales team, not only my own sales.",
-        ingressi: "I work at Webman Oy as the sales team lead. The work includes opening an office, hiring and the daily work of sales. I want the team to share a way of working, and the customer’s need to stay visible after the deal.",
+        ingressi: "My work includes opening an office, hiring and the daily work of sales. I want the team to share a way of working, and the customer’s need to stay visible after the deal.",
         linkedinNappi: "Get in touch",
         yhteysKohde: "#yhteys",
         selaaNappi: "See the experience",
@@ -523,7 +521,7 @@ window.SIVUN_SISALTO = {
         otsikko: "Quote, work order, delivery and invoice.",
         kappaleet: [
           "In field work the customer, the work order, the job and the invoice are one piece of work. CRM and ERP help only when the information does not break between the steps. I am interested in the system as practical work, not as a list of terms.",
-          "You can try that idea in the example below. The same customer, job and sum travel from the quote to the billing summary. It is an invented example, not an ERP in use and not a system delivered to a customer.",
+          "You can try that idea in the example below. The same customer, job and sum travel from the quote to the billing summary.",
           "In my own projects I build small things that work, with HTML, CSS and JavaScript. The chat in the corner answers about me from a knowledge base I maintain. I am studying for a BBA in Business Information Technology at Centria University of Applied Sciences. The studies are in progress from 2026 to 2029, and the degree is not finished.",
         ],
       },
@@ -575,7 +573,7 @@ window.SIVUN_SISALTO = {
         numero: "02",
         silma: "Own work",
         otsikko: "The chat, this page and a process example.",
-        johdanto: "These are not client engagements. They show how I see the flow of work, and how I put together a small thing that works.",
+        johdanto: "My own projects. They show how I see the flow of work, and how I put together a small thing that works.",
         tila: "Situation",
         rooliOtsikko: "Role",
         tekoOtsikko: "What I did",
@@ -583,7 +581,7 @@ window.SIVUN_SISALTO = {
         kohdat: [
           {
             esikatselu: "AI in the corner",
-            kuva: { src: "assets/tyot/chat.webp?v=20261208a", alt: "Screenshot: the AI Joakim chat open at the right edge of the page, with suggested questions." },
+            kuva: { src: "assets/tyot/chat.webp?v=20261208b", alt: "Screenshot: the AI Joakim chat open at the right edge of the page, with suggested questions." },
             kupla: "What have you done?",
             polku: "Browser → Worker → reply",
             nimi: "AI Joakim",
@@ -592,7 +590,6 @@ window.SIVUN_SISALTO = {
             teko: "I built a chat that opens from the corner. The message goes to a Cloudflare Worker, and the reply comes from a knowledge base I maintain. The key is not in the page code.",
             hyotyOtsikko: "Aim",
             hyoty: "A visitor gets an answer about my background and how to reach me without me being online.",
-            hyotyTarkenne: "Not a measured result. The chat does not replace a conversation with a person.",
             tagit: ["JavaScript", "Cloudflare Worker"],
             avaa: true,
             linkinTeksti: "Try the chat",
@@ -603,7 +600,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "This site",
-            kuva: { src: "assets/tyot/sivu.webp?v=20261208a", alt: "Screenshot of the opening view of this portfolio." },
+            kuva: { src: "assets/tyot/sivu.webp?v=20261208b", alt: "Screenshot of the opening view of this portfolio." },
             esikatseluIso: "A clear page.",
             nimi: "This portfolio",
             ongelma: "The commercial work and my own experiments were scattered. I wanted one page where both are visible.",
@@ -611,7 +608,6 @@ window.SIVUN_SISALTO = {
             teko: "I assembled the page with HTML, CSS and JavaScript, without a framework. I set the look in Figma. AI helped, and the decisions about what I say about myself are mine.",
             hyotyOtsikko: "Aim",
             hyoty: "A visitor understands in a few minutes what I do for work and what I have built myself.",
-            hyotyTarkenne: "Not a measured result.",
             tagit: ["HTML", "CSS", "JavaScript", "Figma"],
             dialogiNappi: "Open the note",
             dialogiOtsikko: "How this portfolio was built",
@@ -627,7 +623,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Illustrative demo",
-            kuva: { src: "assets/tyot/erp.webp?v=20261208a", alt: "Screenshot of the process demo: the quote accepted and a work order created from the same facts." },
+            kuva: { src: "assets/tyot/erp.webp?v=20261208b", alt: "Screenshot of the process demo: the quote accepted and a work order created from the same facts." },
             polku: "Quote → Work order",
             polkuAla: "Delivery → Invoice",
             nimi: "Quote, work order and invoice",
@@ -636,7 +632,6 @@ window.SIVUN_SISALTO = {
             teko: "I made a browser example where the quote, the work order, the finished job and the billing summary use the same facts.",
             hyotyOtsikko: "Aim",
             hyoty: "To show why the same information should not be typed again at every step.",
-            hyotyTarkenne: "A made-up example. I have not delivered this as an ERP.",
             tagit: ["HTML", "CSS", "JavaScript"],
             linkki: "#prosessi",
             linkinTeksti: "Go to the demo",
@@ -683,7 +678,7 @@ window.SIVUN_SISALTO = {
         tyoOtsikko: "Work",
         hintaOtsikko: "Sum",
         asiakas: "Example Company Ltd",
-        asiakasMerkki: "Invented customer",
+        asiakasMerkki: "",
         tyo: "Seasonal ventilation service at three sites",
         hinta: "€2,400",
         hintaSelite: "Agreed example sum",
@@ -706,7 +701,7 @@ window.SIVUN_SISALTO = {
       kentta: {
         silma: "Product demo",
         otsikko: "Kenttä",
-        teksti: "Kenttä is my own product demo for a field and home-service company in Finland: quote, job, hours and invoice in one workspace, with 25.5% VAT, a reference number and a household-deduction estimate. It is a working browser demo with the sample company Nordic Service Oy, the data stays only in your browser, and this has not been delivered as a customer's ERP.",
+        teksti: "Kenttä is my own product demo for field and home-service companies in Finland: quote, job, hours and invoice in one workspace, with 25.5% VAT, a reference number and a household-deduction estimate. The demo uses the sample company Nordic Service Oy, and the data stays only in your browser.",
         demo: "https://jokkewedsf.github.io/tehty.io/",
         demoTeksti: "Open the Kenttä demo",
         lahde: "https://github.com/jokkewedsf/tehty.io",
@@ -763,7 +758,7 @@ window.SIVUN_SISALTO = {
         numero: "05",
         silma: "Background",
         otsikko: "OIR, UNIFIL and Centria studies.",
-        johdanto: "These are not work references. They are where I have got used to responsibility and steady practice.",
+        johdanto: "Where I got used to responsibility and steady practice.",
         kohdat: [
           { silma: "Coaching", otsikko: "Combat sports", teksti: "National-level MMA competitor, Brazilian jiu-jitsu purple belt and coach. Athlete and coach since 2013." },
           { silma: "Entrepreneurship", otsikko: "BULI and Buli Gear", teksti: "From 2022 to 2024: leisurewear, combat-sports imports and an online shop." },
@@ -775,6 +770,7 @@ window.SIVUN_SISALTO = {
       contact: {
         numero: "06",
         silma: "Contact",
+        kuvaAlt: "Joakim Rydenfelt",
         otsikko1: "Sales team, B2B deals and ERP.",
         otsikko2: "Email or LinkedIn.",
         johdanto: "Email is the most direct route. LinkedIn works too.",
