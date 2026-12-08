@@ -35,6 +35,6 @@ Oman chatin kokeilu avaa saman widgetin kuin etusivu. Avain ja tietopohja eivät
 
 ## Julkaisu
 
-GitHub Pages julkaisee haaran `cursor/portfolio-sivu-e9b4` juuren. Tekstejä muokataan tiedostossa `js/sisalto.js`.
+GitHub Pages julkaisee haaran `main` juuren. Muutokset tehdään omaan haaraan ja yhdistetään `main`-haaraan pull requestilla. Tekstejä muokataan tiedostossa `js/sisalto.js`.
 
 Sivut viittaavat paikallisiin tyyleihin ja skripteihin kyselyllä `?v=`, koska Pages pitää tiedostoja välimuistissa kymmenen minuuttia. Kun muutat `css/`- tai `js/`-tiedostoa, nosta sama `?v=`-arvo jokaiseen paikalliseen `link rel="stylesheet"`- ja `script src`-viitteeseen tiedostoissa `index.html` ja `ratkaisut/chatbot/index.html`. Muuten Safari voi jatkaa vanhalla skriptillä.
