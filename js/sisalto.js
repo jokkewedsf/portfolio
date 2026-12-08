@@ -185,6 +185,7 @@ window.SIVUN_SISALTO = {
         kohdat: [
           {
             esikatselu: "Tekoäly sivun kulmassa",
+            kuva: { src: "assets/tyot/chat.webp?v=20261208a", alt: "Kuvakaappaus: tekoäly-Joakimin keskustelu auki sivun oikeassa reunassa, valmiit kysymykset näkyvissä." },
             kupla: "Mitä olet tehnyt?",
             polku: "Selain → Worker → vastaus",
             nimi: "Tekoäly-Joakim",
@@ -204,6 +205,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Oma sivu",
+            kuva: { src: "assets/tyot/sivu.webp?v=20261208a", alt: "Kuvakaappaus tämän portfolion avausnäkymästä." },
             esikatseluIso: "Selkeä sivu.",
             nimi: "Tämä portfolio",
             ongelma: "Kaupallinen työ ja omat kokeilut olivat hajallaan. Halusin yhden sivun, josta molemmat näkee.",
@@ -227,6 +229,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Havainnollistava demo",
+            kuva: { src: "assets/tyot/erp.webp?v=20261208a", alt: "Kuvakaappaus prosessidemosta: tarjous hyväksytty ja työmääräys luotu samoista tiedoista." },
             polku: "Tarjous → Työmääräys",
             polkuAla: "Toteutus → Laskutus",
             nimi: "Tarjous, työmääräys ja lasku",
@@ -580,6 +583,7 @@ window.SIVUN_SISALTO = {
         kohdat: [
           {
             esikatselu: "AI in the corner",
+            kuva: { src: "assets/tyot/chat.webp?v=20261208a", alt: "Screenshot: the AI Joakim chat open at the right edge of the page, with suggested questions." },
             kupla: "What have you done?",
             polku: "Browser → Worker → reply",
             nimi: "AI Joakim",
@@ -599,6 +603,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "This site",
+            kuva: { src: "assets/tyot/sivu.webp?v=20261208a", alt: "Screenshot of the opening view of this portfolio." },
             esikatseluIso: "A clear page.",
             nimi: "This portfolio",
             ongelma: "The commercial work and my own experiments were scattered. I wanted one page where both are visible.",
@@ -622,6 +627,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Illustrative demo",
+            kuva: { src: "assets/tyot/erp.webp?v=20261208a", alt: "Screenshot of the process demo: the quote accepted and a work order created from the same facts." },
             polku: "Quote → Work order",
             polkuAla: "Delivery → Invoice",
             nimi: "Quote, work order and invoice",

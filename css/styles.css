@@ -624,6 +624,16 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
 
 .esikatselu .silma { font-size: 11px; }
 
+.esikatselu.on-kuva { min-height: 0; padding: 20px 20px 0; overflow: hidden; }
+.esikatselu-kuva {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  border: 1px solid var(--viiva);
+  border-bottom: 0;
+}
+
 .esikatselu-iso {
   margin: 28px 0 0;
   font-size: 64px;
@@ -722,6 +732,7 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
 }
 
 .yhteys {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
   gap: 48px;
@@ -744,6 +755,9 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
 .yhteys p { max-width: 460px; color: var(--himmea); }
 
 .yhteys-oikea { justify-self: end; text-align: left; }
+/* The scroll anchor is not a grid cell: without this it takes the first
+   column and pushes the heading and the contact links one column over. */
+.yhteys > .ankkuri { position: absolute; top: 0; left: 0; }
 
 .yhteys-nappi { font-size: 20px; font-weight: 500; }
 
