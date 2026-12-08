@@ -141,10 +141,15 @@
         return "<li>" + esc(tagi) + "</li>";
       }).join("");
       let esikatselu = '<p class="silma">' + esc(kohta.esikatselu) + "</p>";
-      if (kohta.esikatseluIso) esikatselu += '<p class="esikatselu-iso">' + esc(kohta.esikatseluIso) + "</p>";
-      if (kohta.kupla) esikatselu += '<p class="esikatselu-kupla">' + esc(kohta.kupla) + "</p>";
-      if (kohta.polku) esikatselu += '<p class="esikatselu-polku">' + esc(kohta.polku) + "</p>";
-      if (kohta.polkuAla) esikatselu += '<p class="esikatselu-polku aksentti">' + esc(kohta.polkuAla) + "</p>";
+      if (kohta.kuva && kohta.kuva.src) {
+        esikatselu += '<img class="esikatselu-kuva" src="' + esc(kohta.kuva.src) + '" alt="' + esc(kohta.kuva.alt || "") +
+          '" width="1200" height="750" loading="lazy" decoding="async">';
+      } else {
+        if (kohta.esikatseluIso) esikatselu += '<p class="esikatselu-iso">' + esc(kohta.esikatseluIso) + "</p>";
+        if (kohta.kupla) esikatselu += '<p class="esikatselu-kupla">' + esc(kohta.kupla) + "</p>";
+        if (kohta.polku) esikatselu += '<p class="esikatselu-polku">' + esc(kohta.polku) + "</p>";
+        if (kohta.polkuAla) esikatselu += '<p class="esikatselu-polku aksentti">' + esc(kohta.polkuAla) + "</p>";
+      }
       const tiedot = [
         [osio.tila, kohta.ongelma],
         [osio.rooliOtsikko, kohta.rooli],
@@ -167,7 +172,7 @@
       const viive = Math.min(indeksi, 3) * 60;
       return (
         '<article class="tyo liike" style="--viive:' + viive + 'ms">' +
-        '<div class="esikatselu">' + esikatselu + "</div>" +
+        '<div class="esikatselu' + (kohta.kuva && kohta.kuva.src ? " on-kuva" : "") + '">' + esikatselu + "</div>" +
         "<div><h3>" + esc(kohta.nimi) + "</h3>" +
         '<dl class="tyo-tiedot">' + tiedot + "</dl>" +
         (kohta.hyotyTarkenne ? '<p class="tyo-tarkenne">' + esc(kohta.hyotyTarkenne) + "</p>" : "") +

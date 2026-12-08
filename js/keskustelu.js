@@ -74,6 +74,23 @@
     } catch (virhe) {}
   }
 
+  // Etusivulla tervehdys tulee esiin vasta, kun kävijä on vierittänyt ohi
+  // avausnäkymän. Näin se ei peitä otsikkoa eikä Ota yhteyttä -nappia.
+  function naytaTervehdysMyohemmin() {
+    if (tervehdysKiinni()) return;
+    if (!document.getElementById("alku")) {
+      tervehdys.hidden = false;
+      return;
+    }
+    function tarkista() {
+      if (window.scrollY < window.innerHeight * 0.6) return;
+      window.removeEventListener("scroll", tarkista);
+      if (!tervehdysKiinni() && !auki) tervehdys.hidden = false;
+    }
+    window.addEventListener("scroll", tarkista, { passive: true });
+    tarkista();
+  }
+
   function el(tag, luokka, teksti) {
     const solmu = document.createElement(tag);
     if (luokka) solmu.className = luokka;
@@ -362,7 +379,8 @@
     const tervehdysSulje = el("button", "ai-tervehdys-sulje", "×");
     tervehdysSulje.type = "button";
     tervehdys.append(tervehdysSulje);
-    tervehdys.hidden = tervehdysKiinni();
+    tervehdys.hidden = true;
+    naytaTervehdysMyohemmin();
 
     avain = el("button", "ai-avain");
     avain.type = "button";
