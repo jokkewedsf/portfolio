@@ -12,6 +12,7 @@ Kaksikielinen staattinen sivusto. Julkinen osoite on <https://jokkewedsf.github.
 - `worker/` on Cloudflare Worker. Ohje on tiedostossa `worker/README.md`.
 - `css/styles.css` on ulkoasu
 - `fonts/` sisältää sivun fontit (Inter, Instrument Serif, IBM Plex Mono). Ne ladataan omalta sivustolta, ei Google Fontsista. Lisenssit ovat samassa kansiossa ja tiedostossa `THIRD-PARTY.md`.
+- `js/malli3d.js` näyttää 3D-logon avausnäkymässä ja 3D-nimen alatunnisteessa. Mallit ovat kansiossa `assets/3d/`, three.js kansiossa `vendor/`. Ohje mallien rakentamiseen on tiedostossa `scripts/malli3d/README.md`.
 - `assets/jakokuva.png` näkyy, kun sivun linkki jaetaan esimerkiksi LinkedInissä. Pohja on `scripts/jakokuva.html`.
 - `404.html` näytetään, jos osoite ei vastaa sivua
 
