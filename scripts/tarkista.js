@@ -19,7 +19,7 @@ function lue(rel) {
   return fs.readFileSync(tiedosto, "utf8");
 }
 
-["js/sisalto.js", "js/main.js", "js/keskustelu.js", "js/tausta.js", "js/ratkaisu.js"].forEach(function (tiedosto) {
+["js/sisalto.js", "js/main.js", "js/keskustelu.js", "js/tausta.js", "js/ratkaisu.js", "js/malli3d.js"].forEach(function (tiedosto) {
   const tulos = spawnSync(process.execPath, ["--check", path.join(juuri, tiedosto)], { encoding: "utf8" });
   if (tulos.status !== 0) fail(tiedosto + " ei ole kelvollista JavaScriptiä:\n" + (tulos.stderr || tulos.stdout));
 });
@@ -231,6 +231,10 @@ function vaadiVersio(lahde, nimi) {
 }
 vaadiVersio(html, "index.html");
 if (/fonts\.(googleapis|gstatic)\.com/.test(html + tuoteSivu + css)) fail("Fontit pitää ladata omalta sivustolta, ei Google Fontsista");
+if (/unpkg\.com|cdn\.jsdelivr|esm\.sh/.test(html + main + lue("js/malli3d.js"))) fail("three.js pitää ladata omalta sivustolta, ei CDN:stä");
+if (spawnSync("git", ["ls-files", "*.otf", "*.ttf"], { cwd: juuri, encoding: "utf8" }).stdout.trim()) {
+  fail("Repossa on fonttitiedosto. ITC Elan on kaupallinen fontti, eikä sitä saa julkaista sivustolla.");
+}
 vaadiVersio(tuoteSivu, "ratkaisut/chatbot/index.html");
 if (!html.includes("Keskustele tekoäly-Joakimin kanssa — vastaukset tuottaa tekoäly Joakimin omien vastausten pohjalta")) {
   fail("noscript-varasta puuttuu tekoälymerkintä");
@@ -281,6 +285,13 @@ if (/javascript\s*:/i.test(lahde)) fail("Lähde sisältää javascript:-osoittee
   "fonts/OFL-ibm-plex-mono.txt",
   "assets/jakokuva.png",
   "assets/kuvat/joakim-muotokuva.webp",
+  "assets/3d/logo.glb",
+  "assets/3d/logo.webp",
+  "assets/3d/nimi.glb",
+  "assets/3d/nimi.webp",
+  "vendor/three-0.184.0/kirjasto.min.js",
+  "vendor/three-0.184.0/LICENSE",
+  "js/malli3d.js",
   "assets/kuvat/joakim-muotokuva@2x.webp",
   "assets/logo/logo.webp",
   "assets/logo/logo.png",

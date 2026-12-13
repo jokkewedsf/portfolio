@@ -795,17 +795,52 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
   padding-block: 40px 28px;
 }
 
-.alatunniste-logo {
-  display: flex;
-  justify-content: center;
-  margin: 0 0 28px;
+/* 3D-mallit (js/malli3d.js). Kuva näkyy, kunnes malli on piirretty, ja jää paikalleen,
+   jos mallia ei näytetä (vähennetty liike, datansäästö tai ei WebGL:ää). */
+.malli {
+  position: relative;
+  margin: 0;
 }
-
-.alatunniste-kuva {
+.malli-kuva {
   display: block;
-  height: 120px;
-  width: auto;
-  max-width: min(100%, 280px);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 500ms ease;
+}
+.malli-kangas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 500ms ease;
+}
+.malli-kangas:active { cursor: grabbing; }
+.malli.on-valmis .malli-kangas { opacity: 1; }
+.malli.on-valmis .malli-kuva { opacity: 0; }
+.malli-ohje {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  color: var(--himmea);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms ease 600ms;
+}
+.malli.on-valmis .malli-ohje { opacity: 1; }
+.malli.on-kaannetty .malli-ohje { opacity: 0; transition-delay: 0ms; }
+.hero-malli { aspect-ratio: 4 / 3; width: 100%; }
+.alatunniste-malli { aspect-ratio: 2 / 1; width: min(100%, 360px); margin: 0 auto 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .malli-kuva, .malli-kangas, .malli-ohje { transition: none; }
 }
 
 .alatunniste-sisus {
@@ -840,7 +875,7 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
   .yhteys-kuva { width: 150px; margin-bottom: 0; }
   .esikatselu-iso { font-size: 48px; }
   .alatunniste-sisus { grid-template-columns: 1fr; }
-  .alatunniste-kuva { height: 80px; }
+  .hero-malli { max-width: 520px; margin-inline: auto; }
 }
 
 @media (max-width: 860px) {
@@ -895,71 +930,11 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
   .silmukka-rivi.on-aktiivinen { background: transparent; }
   .tyo, .nuoli { transition: none; }
   .tyo:hover, .tyo:focus-within { transform: none; }
-  .jarjestelma:not(.on-koottu) .jarjestelma-kortti,
-  .jarjestelma .jarjestelma-kortti { transform: none; transition: none; }
-  .jarjestelma-viivat line { stroke-dashoffset: 0; transition: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html.liike-kaytossa .liike { transition: opacity 420ms ease, transform 420ms ease; transition-delay: var(--viive, 0ms); }
   html.liike-kaytossa .liike:not(.on-nakyvissa) { opacity: 0; transform: translateY(16px); }
-}
-
-.jarjestelma-kentta { position: relative; }
-.jarjestelma ol {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px 36px;
-  margin: 0;
-  padding: 10px;
-  list-style: none;
-}
-.jarjestelma-viivat {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.jarjestelma-viivat line {
-  stroke: var(--aksentti);
-  stroke-width: 1.25;
-  transition: stroke-dashoffset 0.5s ease 0.32s;
-}
-.jarjestelma-kortti {
-  min-height: 132px;
-  padding: 16px 16px 14px;
-  background: var(--kortti);
-  border: 1px solid var(--viiva);
-  transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.24, 1);
-}
-.jarjestelma:not(.on-koottu) [data-kortti="asiakkaat"] { transform: translate(-32px, -20px) rotate(-2.5deg); }
-.jarjestelma:not(.on-koottu) [data-kortti="myynti"] { transform: translate(28px, -16px) rotate(2deg); }
-.jarjestelma:not(.on-koottu) [data-kortti="tyotehtavat"] { transform: translate(-22px, 18px) rotate(1.5deg); }
-.jarjestelma:not(.on-koottu) [data-kortti="tieto"] { transform: translate(26px, 22px) rotate(-2deg); }
-.jarjestelma.on-koottu .jarjestelma-kortti { transform: none; }
-.jarjestelma-nro {
-  color: var(--aksentti);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-.jarjestelma-nimi {
-  margin: 18px 0 0;
-  font-family: var(--serif);
-  font-size: 28px;
-  line-height: 1;
-}
-.jarjestelma-ala { margin: 8px 0 0; color: var(--himmea); font-size: 14px; }
-.jarjestelma-kuvaus {
-  margin: 16px 0 0;
-  color: var(--himmea);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
 }
 
 .demo-kehys {
@@ -1128,11 +1103,6 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
 body.dialogi-auki { overflow: hidden; }
 
 @media (max-width: 860px) {
-  .jarjestelma-viivat { display: none; }
-  .jarjestelma ol { gap: 12px; }
-  .jarjestelma-kortti { min-height: 96px; padding: 12px; }
-  .jarjestelma-nimi { margin-top: 10px; font-size: 20px; }
-  .jarjestelma:not(.on-koottu) .jarjestelma-kortti { transform: translateY(10px); }
 }
 @media (max-width: 700px) {
   .demo-askeleet, .demo-tiedot div, .tyo-tiedot div { grid-template-columns: 1fr; }
@@ -1143,13 +1113,6 @@ body.dialogi-auki { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jarjestelma:not(.on-koottu) [data-kortti],
-  .jarjestelma .jarjestelma-kortti,
-  .jarjestelma:not(.on-koottu) .jarjestelma-kortti {
-    transform: none;
-    transition: none;
-  }
-  .jarjestelma-viivat line { stroke-dashoffset: 0; transition: none; }
   .tyo, .nuoli, .nappi, .dialogi-paneeli { transition: none; }
   .nappi:hover { transform: none; }
   .tyo:hover, .tyo:focus-within { transform: none; }

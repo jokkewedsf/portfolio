@@ -5,3 +5,6 @@
 worker/tietopohja.md
 worker/.dev.vars
 worker/.wrangler/
+scripts/malli3d/lahde/
+scripts/malli3d/node_modules/
+scripts/malli3d/package*.json

@@ -82,15 +82,9 @@ window.SIVUN_SISALTO = {
         luku: "Yli 350\u00A0000\u00A0€",
         lukuSelite: "SaaS-myyntiä vuonna 2026 (tilanne 11/2026)",
         summa: 350000,
-        jarjestelma: {
-          kuvaus: "Asiakkaat, myynti, työtehtävät ja tieto samassa ketjussa.",
-          ruudunlukija: "Neljä korttia, asiakkaat, myynti, työtehtävät ja tieto, asettuvat yhdeksi näkymäksi. Tekstit ovat luettavissa ilman animaatiota.",
-          kortit: [
-            { id: "asiakkaat", nro: "01", nimi: "Asiakkaat", ala: "Asiakkaan tarve" },
-            { id: "myynti", nro: "02", nimi: "Myynti", ala: "Sovittu kauppa" },
-            { id: "tyotehtavat", nro: "03", nimi: "Työtehtävät", ala: "Tehtävä työ" },
-            { id: "tieto", nro: "04", nimi: "Tieto", ala: "Tieto joka säilyy" },
-          ],
+        malli: {
+          alt: "Joakim Rydenfeltin logo: luuranko, jolla on viikate.",
+          ohje: "Vedä kääntääksesi",
         },
       },
       navigointi: [
@@ -185,7 +179,7 @@ window.SIVUN_SISALTO = {
         kohdat: [
           {
             esikatselu: "Tekoäly sivun kulmassa",
-            kuva: { src: "assets/tyot/chat.webp?v=20261208b", alt: "Kuvakaappaus: tekoäly-Joakimin keskustelu auki sivun oikeassa reunassa, valmiit kysymykset näkyvissä." },
+            kuva: { src: "assets/tyot/chat.webp?v=20261213a", alt: "Kuvakaappaus: tekoäly-Joakimin keskustelu auki sivun oikeassa reunassa, valmiit kysymykset näkyvissä." },
             kupla: "Mitä olet tehnyt?",
             polku: "Selain → Worker → vastaus",
             nimi: "Tekoäly-Joakim",
@@ -204,7 +198,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Oma sivu",
-            kuva: { src: "assets/tyot/sivu.webp?v=20261208b", alt: "Kuvakaappaus tämän portfolion avausnäkymästä." },
+            kuva: { src: "assets/tyot/sivu.webp?v=20261213a", alt: "Kuvakaappaus tämän portfolion avausnäkymästä." },
             esikatseluIso: "Selkeä sivu.",
             nimi: "Tämä portfolio",
             ongelma: "Kaupallinen työ ja omat kokeilut olivat hajallaan. Halusin yhden sivun, josta molemmat näkee.",
@@ -227,7 +221,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Havainnollistava demo",
-            kuva: { src: "assets/tyot/erp.webp?v=20261208b", alt: "Kuvakaappaus prosessidemosta: tarjous hyväksytty ja työmääräys luotu samoista tiedoista." },
+            kuva: { src: "assets/tyot/erp.webp?v=20261213a", alt: "Kuvakaappaus prosessidemosta: tarjous hyväksytty ja työmääräys luotu samoista tiedoista." },
             polku: "Tarjous → Työmääräys",
             polkuAla: "Toteutus → Laskutus",
             nimi: "Tarjous, työmääräys ja lasku",
@@ -389,6 +383,7 @@ window.SIVUN_SISALTO = {
         kopioEi: "Kopiointi ei onnistunut. Osoite on näkyvissä, sen voi kopioida käsin.",
       },
       footer: {
+        nimiAlt: "Joakim Rydenfelt",
         rivi: "Tiimi · Myynti · Teknologia",
         github: "GitHub",
       },
@@ -478,15 +473,9 @@ window.SIVUN_SISALTO = {
         luku: "Over €350,000",
         lukuSelite: "in SaaS sales in 2026 (as of November 2026)",
         summa: 350000,
-        jarjestelma: {
-          kuvaus: "Customers, sales, tasks and information on one chain.",
-          ruudunlukija: "Four cards — customers, sales, tasks and information — settle into one view. The labels can be read without the animation.",
-          kortit: [
-            { id: "asiakkaat", nro: "01", nimi: "Customers", ala: "The customer’s need" },
-            { id: "myynti", nro: "02", nimi: "Sales", ala: "The agreed deal" },
-            { id: "tyotehtavat", nro: "03", nimi: "Tasks", ala: "The work to be done" },
-            { id: "tieto", nro: "04", nimi: "Information", ala: "What stays with the job" },
-          ],
+        malli: {
+          alt: "Joakim Rydenfelt’s logo: a skeleton holding a scythe.",
+          ohje: "Drag to turn",
         },
       },
       navigointi: [
@@ -581,7 +570,7 @@ window.SIVUN_SISALTO = {
         kohdat: [
           {
             esikatselu: "AI in the corner",
-            kuva: { src: "assets/tyot/chat.webp?v=20261208b", alt: "Screenshot: the AI Joakim chat open at the right edge of the page, with suggested questions." },
+            kuva: { src: "assets/tyot/chat.webp?v=20261213a", alt: "Screenshot: the AI Joakim chat open at the right edge of the page, with suggested questions." },
             kupla: "What have you done?",
             polku: "Browser → Worker → reply",
             nimi: "AI Joakim",
@@ -600,7 +589,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "This site",
-            kuva: { src: "assets/tyot/sivu.webp?v=20261208b", alt: "Screenshot of the opening view of this portfolio." },
+            kuva: { src: "assets/tyot/sivu.webp?v=20261213a", alt: "Screenshot of the opening view of this portfolio." },
             esikatseluIso: "A clear page.",
             nimi: "This portfolio",
             ongelma: "The commercial work and my own experiments were scattered. I wanted one page where both are visible.",
@@ -623,7 +612,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Illustrative demo",
-            kuva: { src: "assets/tyot/erp.webp?v=20261208b", alt: "Screenshot of the process demo: the quote accepted and a work order created from the same facts." },
+            kuva: { src: "assets/tyot/erp.webp?v=20261213a", alt: "Screenshot of the process demo: the quote accepted and a work order created from the same facts." },
             polku: "Quote → Work order",
             polkuAla: "Delivery → Invoice",
             nimi: "Quote, work order and invoice",
@@ -780,6 +769,7 @@ window.SIVUN_SISALTO = {
         kopioEi: "Copying failed. The address is visible, so it can be copied by hand.",
       },
       footer: {
+        nimiAlt: "Joakim Rydenfelt",
         rivi: "Team · Sales · Technology",
         github: "GitHub",
       },

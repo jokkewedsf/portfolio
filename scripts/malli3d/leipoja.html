@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<style>@font-face{font-family:'Elan';src:url('lahde/elan-itc-std-medium.otf') format('opentype')}</style>
+<script src="node_modules/internmap/dist/internmap.js"></script><script src="node_modules/d3-array/dist/d3-array.js"></script><script src="node_modules/d3-contour/dist/d3-contour.js"></script>
+</head><body>
+<button id="rakenna" type="button">Rakenna logo.glb ja nimi.glb</button> <span id="tila"></span>
+<script type="module">
+// Rakentaa tiedostot assets/3d/logo.glb ja assets/3d/nimi.glb. Ohje: scripts/malli3d/README.md.
+// Muodot ja mitat ovat samat kuin alkuperäisissä "Drawing 3D.html"- ja "Name 3D.html"-tiedostoissa.
+// Ääriviivat jäljitetään (d3-contour), yksinkertaistetaan ja pursotetaan THREE.ExtrudeGeometryllä.
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+const TOL = window.TOL || 0.6; // simplification tolerance in source pixels
+
+function field(ctx, w, h, fn) {
+  const P = 2, W = w + 2 * P, H = h + 2 * P, d = ctx.getImageData(0, 0, w, h).data, f = new Float64Array(W * H);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; f[(y + P) * W + x + P] = fn(d[i], d[i + 1], d[i + 2], d[i + 3] / 255); }
+  return { f, W, H };
+}
+function rdp(pts, eps) {
+  if (pts.length < 4) return pts;
+  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+  const st = [[0, pts.length - 1]];
+  while (st.length) {
+    const [a, b] = st.pop(); let md = -1, mi = -1;
+    const [ax, ay] = pts[a], [bx, by] = pts[b], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1;
+    for (let i = a + 1; i < b; i++) { const d = Math.abs(dy * pts[i][0] - dx * pts[i][1] + bx * ay - by * ax) / L; if (d > md) { md = d; mi = i; } }
+    if (md > eps) { keep[mi] = 1; st.push([a, mi], [mi, b]); }
+  }
+  return pts.filter((_, i) => keep[i]);
+}
+function extrude({ f, W, H }, cell, z0, z1) {
+  const mp = d3.contours().size([W, H]).smooth(true).thresholds([0.5])(Array.from(f))[0];
+  const toV = (p) => new THREE.Vector2((p[0] - W / 2) * cell, -(p[1] - H / 2) * cell);
+  const shapes = [];
+  for (const poly of mp.coordinates) {
+    const rings = poly.map(r => rdp(r.slice(0, -1), TOL)).filter(r => r.length >= 3);
+    if (!rings.length || rings[0] === undefined) continue;
+    const shape = new THREE.Shape(rings[0].map(toV));
+    for (const hole of rings.slice(1)) shape.holes.push(new THREE.Path(hole.map(toV)));
+    shapes.push(shape);
+  }
+  let g = new THREE.ExtrudeGeometry(shapes, { depth: z1 - z0, bevelEnabled: false, curveSegments: 1 });
+  g.translate(0, 0, z0);
+  g.deleteAttribute('uv');
+  g = mergeVertices(g, 1e-6);
+  return g;
+}
+async function drawing() {
+  const img = new Image(); img.src = 'lahde/buliryx.png'; await img.decode();
+  const cutY = Math.round(img.height * 0.63);
+  const s = document.createElement('canvas'); s.width = img.width / 5; s.height = cutY / 5;
+  const sx = s.getContext('2d'); sx.drawImage(img, 0, 0, img.width, cutY, 0, 0, s.width, s.height);
+  const sd = sx.getImageData(0, 0, s.width, s.height).data;
+  let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
+  for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) if (sd[(y * s.width + x) * 4 + 3] > 20) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const bx = x0 * 5, by = y0 * 5, bw = (x1 - x0 + 1) * 5, bh = (y1 - y0 + 1) * 5;
+  const GW = 1000, GH = Math.round(GW * bh / bw);
+  const c = document.createElement('canvas'); c.width = GW; c.height = GH;
+  const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, bx, by, bw, bh, 0, 0, GW, GH);
+  const WIDTH = 0.6, cell = WIDTH / GW, T = 0.03, R = 0.006;
+  const body = field(ctx, GW, GH, (r, g, b, a) => a);
+  const ink = field(ctx, GW, GH, (r, g, b, a) => { const l = (r + g + b) / 3; return a * Math.min(1, Math.max(0, (170 - l) / 90)); });
+  const bone = new THREE.MeshStandardMaterial({ name: 'bone', color: 0xeeebe4, roughness: 0.55, metalness: 0 });
+  const inkMat = new THREE.MeshStandardMaterial({ name: 'ink', color: 0x161515, roughness: 0.4, metalness: 0.1 });
+  const model = new THREE.Group(); model.name = 'drawing';
+  model.add(Object.assign(new THREE.Mesh(extrude(body, cell, -T / 2, T / 2), bone), { name: 'skeleton' }));
+  model.add(Object.assign(new THREE.Mesh(extrude(ink, cell, T / 2 - 0.002, T / 2 + R), inkMat), { name: 'ink_strokes' }));
+  return model;
+}
+async function name() {
+  const FONT = '200px Elan';
+  await document.fonts.load(FONT, 'Joakim Rydenfelt');
+  window.elanLoaded = document.fonts.check(FONT, 'Joakim');
+  const LINES = ['Joakim', 'Rydenfelt'];
+  const m = document.createElement('canvas').getContext('2d'); m.font = FONT;
+  const tw = Math.ceil(Math.max(...LINES.map(l => m.measureText(l).width)));
+  const c = document.createElement('canvas'); c.width = tw + 40; c.height = 480;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.font = FONT; ctx.fillStyle = '#000'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
+  ctx.fillText(LINES[0], c.width / 2, 200); ctx.fillText(LINES[1], c.width / 2, 410);
+  const WIDTH = 0.55, cell = WIDTH / c.width, T = 0.04;
+  const mat = new THREE.MeshStandardMaterial({ name: 'bone', color: 0xeeebe4, roughness: 0.5, metalness: 0 });
+  const model = new THREE.Group(); model.name = 'joakim_rydenfelt';
+  model.add(Object.assign(new THREE.Mesh(extrude(field(ctx, c.width, c.height, (r, g, b, a) => a), cell, -T / 2, T / 2), mat), { name: 'name_letters' }));
+  return model;
+}
+async function glb(obj) {
+  const buf = await new GLTFExporter().parseAsync(obj, { binary: true });
+  let s = ''; const u = new Uint8Array(buf);
+  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+  let tris = 0; obj.traverse(o => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+  return { b64: btoa(s), tris };
+}
+window.bake = async () => ({ drawing: await glb(await drawing()), name: await glb(await name()), elan: window.elanLoaded });
+window.bakeReady = true;
+function tallenna(b64, nimi) {
+  const a = document.createElement('a'); a.href = 'data:model/gltf-binary;base64,' + b64; a.download = nimi; a.click();
+}
+document.getElementById('rakenna').addEventListener('click', async (e) => {
+  e.target.disabled = true;
+  const r = await window.bake();
+  if (!r.elan) { document.getElementById('tila').textContent = 'ITC Elan -fontti ei latautunut: tarkista lahde/elan-itc-std-medium.otf.'; return; }
+  tallenna(r.drawing.b64, 'logo.glb'); tallenna(r.name.b64, 'nimi.glb');
+  document.getElementById('tila').textContent = 'Valmis: logo ' + r.drawing.tris + ' kolmiota, nimi ' + r.name.tris + ' kolmiota.';
+});
+</script>
+</body></html>

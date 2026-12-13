@@ -24,7 +24,6 @@
   let demoLukko = 0;
   let navTarkkailija = null;
   let liikeTarkkailija = null;
-  let viivaKuuntelija = null;
   let dialogiPalautus = null;
 
   function esc(arvo) {
@@ -56,13 +55,6 @@
 
   function hero() {
     const h = data.hero;
-    const kuvio = h.jarjestelma;
-    const kortit = (kuvio.kortit || []).map(function (kortti) {
-      return '<li class="jarjestelma-kortti" data-kortti="' + esc(kortti.id) + '">' +
-        '<span class="jarjestelma-nro">' + esc(kortti.nro) + "</span>" +
-        '<p class="jarjestelma-nimi">' + esc(kortti.nimi) + "</p>" +
-        '<p class="jarjestelma-ala">' + esc(kortti.ala) + "</p></li>";
-    }).join("");
     return (
       '<section class="hero" id="alku">' +
       '<div class="hero-sisus">' +
@@ -77,16 +69,18 @@
       (h.luku ? '<p class="luku-huom hero-luku"><span class="luku-iso">' + esc(h.luku) + '</span> <span class="luku-selite">' + esc(h.lukuSelite) + ".</span></p>" : "") +
       '<p class="allekirjoitus">' + esc(h.allekirjoitus) + "</p>" +
       "</div>" +
-      '<div class="jarjestelma" id="jarjestelma">' +
-      '<p class="sr-only">' + esc(kuvio.ruudunlukija) + "</p>" +
-      '<div class="jarjestelma-kentta">' +
-      '<svg class="jarjestelma-viivat" aria-hidden="true" focusable="false">' +
-      "<line></line><line></line><line></line><line></line>" +
-      "</svg>" +
-      "<ol>" + kortit + "</ol>" +
-      "</div>" +
-      '<p class="jarjestelma-kuvaus">' + esc(kuvio.kuvaus) + "</p>" +
-      "</div></div></section>"
+      malliKuva("hero-malli", "assets/3d/logo.glb?v=20261213a", "assets/3d/logo.webp?v=20261213a", 1200, 900, h.malli.alt, h.malli.ohje, "0.55") +
+      "</div></section>"
+    );
+  }
+
+  // Kuva näkyy heti. js/malli3d.js vaihtaa sen tilalle käännettävän 3D-mallin, kun se voi.
+  function malliKuva(luokka, malli, kuva, leveys, korkeus, alt, ohje, keinu) {
+    return (
+      '<figure class="malli ' + luokka + '" data-malli="' + esc(malli) + '" data-keinu="' + esc(keinu) + '">' +
+      '<img class="malli-kuva" src="' + esc(kuva) + '" width="' + leveys + '" height="' + korkeus + '" alt="' + esc(alt) + '" decoding="async">' +
+      (ohje ? '<figcaption class="malli-ohje" aria-hidden="true">' + esc(ohje) + "</figcaption>" : "") +
+      "</figure>"
     );
   }
 
@@ -498,12 +492,8 @@
 
   function rakennaFooter() {
     if (!footer) return;
-    const alt = data.ui && data.ui.logoAlt ? data.ui.logoAlt : "";
     footer.innerHTML =
-      '<figure class="alatunniste-logo"><picture>' +
-      '<source srcset="assets/logo/logo.webp?v=20261204f" type="image/webp">' +
-      '<img class="alatunniste-kuva" src="assets/logo/logo.png?v=20261204f" width="512" height="312" alt="' + esc(alt) + '">' +
-      "</picture></figure>" +
+      malliKuva("alatunniste-malli", "assets/3d/nimi.glb?v=20261213a", "assets/3d/nimi.webp?v=20261213a", 1000, 500, data.footer.nimiAlt, "", "0.4") +
       '<div class="alatunniste-sisus"><p>Joakim Rydenfelt</p><p>' + esc(data.footer.rivi) + "</p>" +
       ulkoinen(data.yhteys.github.osoite, data.footer.github, "alatunniste-linkki") +
       "</div>";
@@ -612,57 +602,6 @@
     document.body.classList.remove("dialogi-auki");
     if (palauta && dialogiPalautus && dialogiPalautus.focus) dialogiPalautus.focus();
     dialogiPalautus = null;
-  }
-
-  function alustaJarjestelma() {
-    const kuva = document.getElementById("jarjestelma");
-    if (!kuva) return;
-    function piirraViivat() {
-      const ol = kuva.querySelector("ol");
-      const svg = kuva.querySelector(".jarjestelma-viivat");
-      if (!ol || !svg) return;
-      const kortit = ol.querySelectorAll(".jarjestelma-kortti");
-      if (kortit.length < 4) return;
-      const leveys = ol.clientWidth;
-      const korkeus = ol.clientHeight;
-      svg.setAttribute("viewBox", "0 0 " + leveys + " " + korkeus);
-      svg.setAttribute("width", String(leveys));
-      svg.setAttribute("height", String(korkeus));
-      const pisteet = Array.prototype.map.call(kortit, function (el) {
-        return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 };
-      });
-      const parit = [[0, 1], [1, 3], [3, 2], [2, 0]];
-      const viivat = svg.querySelectorAll("line");
-      const koottu = kuva.classList.contains("on-koottu") || vahennaLiiketta();
-      parit.forEach(function (pari, indeksi) {
-        const viiva = viivat[indeksi];
-        const alku = pisteet[pari[0]];
-        const loppu = pisteet[pari[1]];
-        if (!viiva || !alku || !loppu) return;
-        viiva.setAttribute("x1", String(alku.x));
-        viiva.setAttribute("y1", String(alku.y));
-        viiva.setAttribute("x2", String(loppu.x));
-        viiva.setAttribute("y2", String(loppu.y));
-        const pituus = Math.hypot(loppu.x - alku.x, loppu.y - alku.y);
-        viiva.style.strokeDasharray = String(pituus);
-        viiva.style.strokeDashoffset = koottu ? "0" : String(pituus);
-      });
-    }
-    if (viivaKuuntelija) window.removeEventListener("resize", viivaKuuntelija);
-    viivaKuuntelija = piirraViivat;
-    window.addEventListener("resize", viivaKuuntelija);
-    piirraViivat();
-    if (vahennaLiiketta()) {
-      kuva.classList.add("on-koottu");
-      piirraViivat();
-      return;
-    }
-    window.setTimeout(function () {
-      kuva.classList.add("on-koottu");
-      kuva.querySelectorAll(".jarjestelma-viivat line").forEach(function (viiva) {
-        viiva.style.strokeDashoffset = "0";
-      });
-    }, 80);
   }
 
   function alustaPaljastukset() {
@@ -806,12 +745,12 @@
     rakennaFooter();
     sidoAvaukset();
     alustaDemo();
-    alustaJarjestelma();
     alustaPaljastukset();
     alustaEteneminen();
     alustaNavigointi();
     alustaKopiointi();
     if (window.alustaKeskustelu) window.alustaKeskustelu(data.keskustelu || {});
+    if (window.alustaMallit) window.alustaMallit();
   }
 
   function vaihdaKieli(uusi) {
