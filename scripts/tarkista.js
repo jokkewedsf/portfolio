@@ -290,6 +290,8 @@ if (/javascript\s*:/i.test(lahde)) fail("Lähde sisältää javascript:-osoittee
   "assets/3d/nimi.glb",
   "assets/3d/nimi.webp",
   "vendor/three-0.184.0/kirjasto.min.js",
+  "assets/kentta/kentta-demo.mp4",
+  "assets/kentta/kentta-koti.webp",
   "vendor/three-0.184.0/LICENSE",
   "js/malli3d.js",
   "assets/kuvat/joakim-muotokuva@2x.webp",

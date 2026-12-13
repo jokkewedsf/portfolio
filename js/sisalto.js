@@ -179,7 +179,7 @@ window.SIVUN_SISALTO = {
         kohdat: [
           {
             esikatselu: "Tekoäly sivun kulmassa",
-            kuva: { src: "assets/tyot/chat.webp?v=20261213a", alt: "Kuvakaappaus: tekoäly-Joakimin keskustelu auki sivun oikeassa reunassa, valmiit kysymykset näkyvissä." },
+            kuva: { src: "assets/tyot/chat.webp?v=20261213b", alt: "Kuvakaappaus: tekoäly-Joakimin keskustelu auki sivun oikeassa reunassa, valmiit kysymykset näkyvissä." },
             kupla: "Mitä olet tehnyt?",
             polku: "Selain → Worker → vastaus",
             nimi: "Tekoäly-Joakim",
@@ -198,7 +198,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Oma sivu",
-            kuva: { src: "assets/tyot/sivu.webp?v=20261213a", alt: "Kuvakaappaus tämän portfolion avausnäkymästä." },
+            kuva: { src: "assets/tyot/sivu.webp?v=20261213b", alt: "Kuvakaappaus tämän portfolion avausnäkymästä." },
             esikatseluIso: "Selkeä sivu.",
             nimi: "Tämä portfolio",
             ongelma: "Kaupallinen työ ja omat kokeilut olivat hajallaan. Halusin yhden sivun, josta molemmat näkee.",
@@ -221,7 +221,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Havainnollistava demo",
-            kuva: { src: "assets/tyot/erp.webp?v=20261213a", alt: "Kuvakaappaus prosessidemosta: tarjous hyväksytty ja työmääräys luotu samoista tiedoista." },
+            kuva: { src: "assets/tyot/erp.webp?v=20261213b", alt: "Kuvakaappaus prosessidemosta: tarjous hyväksytty ja työmääräys luotu samoista tiedoista." },
             polku: "Tarjous → Työmääräys",
             polkuAla: "Toteutus → Laskutus",
             nimi: "Tarjous, työmääräys ja lasku",
@@ -304,6 +304,14 @@ window.SIVUN_SISALTO = {
         demoTeksti: "Avaa Kenttä-demo",
         lahde: "https://github.com/jokkewedsf/tehty.io",
         lahdeTeksti: "Lähdekoodi GitHubissa",
+        video: {
+          src: "assets/kentta/kentta-demo.mp4?v=20261213b",
+          kuva: "assets/kentta/kentta-koti.webp?v=20261213b",
+          nimi: "Demovideo: Kenttä puhelimella",
+          kuvaus: "Kenttä puhelimella: oma päivä, työmaalle saapuminen, tarkistuslista, asiakkaan kuittaus ja lasku. Ilman ääntä, 43 s.",
+          toista: "Toista video",
+          pysayta: "Pysäytä video",
+        },
       },
       suosittelut: {
         silma: "Suosittelut",
@@ -570,7 +578,7 @@ window.SIVUN_SISALTO = {
         kohdat: [
           {
             esikatselu: "AI in the corner",
-            kuva: { src: "assets/tyot/chat.webp?v=20261213a", alt: "Screenshot: the AI Joakim chat open at the right edge of the page, with suggested questions." },
+            kuva: { src: "assets/tyot/chat.webp?v=20261213b", alt: "Screenshot: the AI Joakim chat open at the right edge of the page, with suggested questions." },
             kupla: "What have you done?",
             polku: "Browser → Worker → reply",
             nimi: "AI Joakim",
@@ -589,7 +597,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "This site",
-            kuva: { src: "assets/tyot/sivu.webp?v=20261213a", alt: "Screenshot of the opening view of this portfolio." },
+            kuva: { src: "assets/tyot/sivu.webp?v=20261213b", alt: "Screenshot of the opening view of this portfolio." },
             esikatseluIso: "A clear page.",
             nimi: "This portfolio",
             ongelma: "The commercial work and my own experiments were scattered. I wanted one page where both are visible.",
@@ -612,7 +620,7 @@ window.SIVUN_SISALTO = {
           },
           {
             esikatselu: "Illustrative demo",
-            kuva: { src: "assets/tyot/erp.webp?v=20261213a", alt: "Screenshot of the process demo: the quote accepted and a work order created from the same facts." },
+            kuva: { src: "assets/tyot/erp.webp?v=20261213b", alt: "Screenshot of the process demo: the quote accepted and a work order created from the same facts." },
             polku: "Quote → Work order",
             polkuAla: "Delivery → Invoice",
             nimi: "Quote, work order and invoice",
@@ -695,6 +703,14 @@ window.SIVUN_SISALTO = {
         demoTeksti: "Open the Kenttä demo",
         lahde: "https://github.com/jokkewedsf/tehty.io",
         lahdeTeksti: "Source on GitHub",
+        video: {
+          src: "assets/kentta/kentta-demo.mp4?v=20261213b",
+          kuva: "assets/kentta/kentta-koti.webp?v=20261213b",
+          nimi: "Demo video: Kenttä on a phone",
+          kuvaus: "Kenttä on a phone: the day’s jobs, arriving on site, the checklist, the customer’s sign-off and the invoice. No sound, 43 s.",
+          toista: "Play video",
+          pysayta: "Pause video",
+        },
       },
       suosittelut: {
         silma: "Recommendations",

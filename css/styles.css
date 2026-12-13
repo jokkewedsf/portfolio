@@ -1046,6 +1046,74 @@ html.liike-kaytossa .suositus.liike:focus-within { transition-delay: 0ms; }
   gap: 8px;
   min-height: 48px;
 }
+.kentta[data-video] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
+  gap: 32px;
+  align-items: center;
+}
+.kentta-puhelin { margin: 0; }
+.puhelin-kehys {
+  position: relative;
+  padding: 8px;
+  border-radius: 34px;
+  background: #0c0d0b;
+  border: 1px solid var(--viiva-vahva);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.kentta-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 780 / 1328;
+  border-radius: 26px;
+  background: #f3f4f6;
+  cursor: pointer;
+}
+.kentta-toista {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(12, 13, 11, 0.72);
+  color: #fff;
+  cursor: pointer;
+}
+.kentta-toista:hover { background: rgba(12, 13, 11, 0.9); }
+/* Kolmio = toista, kaksi palkkia = pysäytä. */
+.kentta-toista-merkki {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent currentColor;
+}
+.kentta-toista.on-toistossa .kentta-toista-merkki {
+  width: 12px;
+  height: 14px;
+  margin-left: 0;
+  border: 0;
+  border-left: 4px solid currentColor;
+  border-right: 4px solid currentColor;
+}
+.kentta-kuvateksti {
+  margin: 12px 4px 0;
+  color: var(--himmea);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .kentta[data-video] { grid-template-columns: 1fr; }
+  .kentta-puhelin { width: min(260px, 78%); margin-inline: auto; }
+}
 .tyo-tiedot { margin: 8px 0 0; }
 .tyo-tarkenne { margin: 10px 0 0; color: var(--himmea); font-size: 14px; }
 .tyo-tyokalut { margin-top: 18px; }
