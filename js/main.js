@@ -213,8 +213,22 @@
     const k = data.kentta;
     if (!k || !k.demo || !k.demoTeksti) return "";
     const lahde = k.lahde && k.lahdeTeksti ? ulkoinen(k.lahde, k.lahdeTeksti, "tekstilinkki") : "";
+    const v = k.video;
+    // Puhelinkehys: kuva näkyy heti, video latautuu vasta kun sitä toistetaan (alustaKenttaVideo).
+    const puhelin = v && v.src ? (
+      '<figure class="kentta-puhelin">' +
+      '<div class="puhelin-kehys">' +
+      '<video class="kentta-video" muted playsinline loop preload="none" width="780" height="1328" poster="' + esc(v.kuva) + '" aria-label="' + esc(v.nimi) + '">' +
+      '<source src="' + esc(v.src) + '" type="video/mp4"></video>' +
+      '<button type="button" class="kentta-toista" data-toista="' + esc(v.toista) + '" data-pysayta="' + esc(v.pysayta) + '" aria-label="' + esc(v.toista) + '">' +
+      '<span class="kentta-toista-merkki" aria-hidden="true"></span></button>' +
+      "</div>" +
+      '<figcaption class="kentta-kuvateksti">' + esc(v.kuvaus) + "</figcaption>" +
+      "</figure>"
+    ) : "";
     return (
-      '<aside class="kentta" id="kentta" aria-labelledby="kentta-otsikko">' +
+      '<aside class="kentta" id="kentta" aria-labelledby="kentta-otsikko"' + (puhelin ? " data-video" : "") + ">" +
+      '<div class="kentta-vasen">' +
       '<div class="kentta-teksti">' +
       '<p class="silma">' + esc(k.silma) + "</p>" +
       '<h3 id="kentta-otsikko">' + esc(k.otsikko) + "</h3>" +
@@ -223,7 +237,7 @@
       '<div class="kentta-toiminnot">' +
       ulkoinen(k.demo, k.demoTeksti, "nappi") +
       lahde +
-      "</div></aside>"
+      "</div></div>" + puhelin + "</aside>"
     );
   }
 
@@ -714,6 +728,53 @@
     });
   }
 
+  // Kenttä-video toistuu itsestään vain, kun se on näkyvissä, eikä lainkaan, jos kävijä on
+  // vähentänyt animaatioita tai säästää dataa. Nappi pysäyttää ja käynnistää sen aina.
+  let kenttaTarkkailija = null;
+  function alustaKenttaVideo() {
+    if (kenttaTarkkailija) {
+      kenttaTarkkailija.disconnect();
+      kenttaTarkkailija = null;
+    }
+    const video = main.querySelector(".kentta-video");
+    const nappiVideo = main.querySelector(".kentta-toista");
+    if (!video || !nappiVideo) return;
+    const saastaa = vahennaLiiketta() || !!(navigator.connection && navigator.connection.saveData);
+    let pysaytetty = saastaa;
+    let nakyvissa = false;
+    function paivita() {
+      const toistuu = !video.paused;
+      nappiVideo.classList.toggle("on-toistossa", toistuu);
+      nappiVideo.setAttribute("aria-label", nappiVideo.getAttribute(toistuu ? "data-pysayta" : "data-toista"));
+    }
+    function toista() {
+      const lupaus = video.play();
+      if (lupaus && lupaus.catch) lupaus.catch(function () { paivita(); });
+    }
+    video.addEventListener("play", paivita);
+    video.addEventListener("pause", paivita);
+    function vaihda() {
+      if (video.paused) {
+        pysaytetty = false;
+        toista();
+      } else {
+        pysaytetty = true;
+        video.pause();
+      }
+    }
+    nappiVideo.addEventListener("click", vaihda);
+    video.addEventListener("click", vaihda);
+    if ("IntersectionObserver" in window) {
+      kenttaTarkkailija = new IntersectionObserver(function (merkinnat) {
+        nakyvissa = merkinnat[merkinnat.length - 1].isIntersecting;
+        if (nakyvissa && !pysaytetty) toista();
+        if (!nakyvissa && !video.paused) video.pause();
+      }, { threshold: 0.5 });
+      kenttaTarkkailija.observe(video);
+    }
+    paivita();
+  }
+
   let eteneminenSidottu = false;
 
   function alustaEteneminen() {
@@ -749,6 +810,7 @@
     alustaEteneminen();
     alustaNavigointi();
     alustaKopiointi();
+    alustaKenttaVideo();
     if (window.alustaKeskustelu) window.alustaKeskustelu(data.keskustelu || {});
     if (window.alustaMallit) window.alustaMallit();
   }

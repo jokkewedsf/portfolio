@@ -13,6 +13,7 @@ Kaksikielinen staattinen sivusto. Julkinen osoite on <https://jokkewedsf.github.
 - `css/styles.css` on ulkoasu
 - `fonts/` sisältää sivun fontit (Inter, Instrument Serif, IBM Plex Mono). Ne ladataan omalta sivustolta, ei Google Fontsista. Lisenssit ovat samassa kansiossa ja tiedostossa `THIRD-PARTY.md`.
 - `js/malli3d.js` näyttää 3D-logon avausnäkymässä ja 3D-nimen alatunnisteessa. Mallit ovat kansiossa `assets/3d/`, three.js kansiossa `vendor/`. Ohje mallien rakentamiseen on tiedostossa `scripts/malli3d/README.md`.
+- `assets/kentta/` sisältää Kenttä-demon videon puhelimella (`kentta-demo.mp4`, 780 × 1328, ilman ääntä) ja sen alkukuvan (`kentta-koti.webp`). Video on tallennettu tehty.io-repon GitHub Pages -versiosta. Se toistuu itsestään vain näkyvissä ollessaan, eikä lainkaan, jos kävijä on vähentänyt animaatioita.
 - `assets/jakokuva.png` näkyy, kun sivun linkki jaetaan esimerkiksi LinkedInissä. Pohja on `scripts/jakokuva.html`.
 - `404.html` näytetään, jos osoite ei vastaa sivua
 
